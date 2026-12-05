@@ -11,8 +11,9 @@ left (x-ratelimit-remaining / x-ratelimit-reset headers). This script goes one r
 at a time, watches those headers, and waits for the window to reset instead of getting
 blocked. A 429 just means "wait and retry", never "player not found".
 
-Geometry Dash only updates follower counts once an hour (about 10 past), so if the saved
-data is already newer than the last :10 update, a scheduled run exits without fetching.
+Geometry Dash only updates follower counts once an hour (about 10 past). A run that starts
+just before :10 waits for that update; if the saved data is already newer than the last :10
+update, an automatic run exits without fetching.
 Runs on GitHub Actions (see .github/workflows/update-gd-followers.yml).
 Uses only the Python standard library.
 """
@@ -142,15 +143,51 @@ def last_gd_update(now):
     return t if t <= now else t - timedelta(hours=1)
 
 
+def wait_for_gd_update(known):
+    """Started a few minutes before :10? Wait for GD's hourly update, then make sure it has
+    actually happened (the top players' counts changed) before fetching everyone."""
+    global START
+    now = datetime.now(timezone.utc)
+    if not (0 <= now.minute < 10 or (now.minute == 10 and now.second < 30)):
+        return
+    target = now.replace(minute=10, second=30, microsecond=0)
+    print(f"Waiting {int((target - now).total_seconds())}s for GD's :10 update...")
+    time.sleep(max(0, (target - now).total_seconds()))
+    # Watch a few of the biggest accounts: once any of them changes, GD has updated.
+    probes = sorted((p for p in known.values() if p.get("followers") is not None),
+                    key=lambda p: -p["followers"])[:3]
+    for attempt in range(12):                      # up to ~6 more minutes
+        changed = False
+        for p in probes:
+            try:
+                d = fetch_profile(p["key"])
+            except Exception:
+                continue
+            if d and d["followers"] != p["followers"]:
+                changed = True
+                break
+        if changed or not probes:
+            print("GD has updated - fetching everyone.")
+            break
+        print("GD hasn't updated yet, checking again in 30s...")
+        time.sleep(30)
+    START = time.time()                            # the runtime limit counts from here
+
+
 def main():
     names = [l.strip() for l in PLAYERS_FILE.read_text(encoding="utf-8").splitlines()
              if l.strip() and not l.strip().startswith("#")]
     old = load(DATA_FILE, {"players": []})
     known = {p["key"]: p for p in old.get("players", [])}
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+
+    # Automatic runs that start just before :10 (the "Update videos" run at :00) wait for
+    # GD's hourly update, so the new counts land at about 10 past instead of half past.
+    if event in ("schedule", "workflow_run"):
+        wait_for_gd_update(known)
     now = datetime.now(timezone.utc)
 
     # Scheduled runs skip if we already have this hour's GD numbers for everyone.
-    event = os.environ.get("GITHUB_EVENT_NAME", "")
     try:
         fresh = datetime.fromisoformat(old["updated"]) > last_gd_update(now)
     except Exception:
