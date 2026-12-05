@@ -2,12 +2,14 @@ name: Update GD followers
 
 on:
   schedule:
-    # Geometry Dash updates follower counts once an hour at about :10,
-    # so grab them at :12. The :40 run is a backup in case GitHub runs the first one late.
-    - cron: "12 * * * *"
+    # Geometry Dash updates follower counts once an hour at about :10. A run that starts
+    # before :10 waits for the update, so these land at about 10 past.
+    # The :40 run is a backup in case GitHub runs the first one late.
+    - cron: "5 * * * *"
     - cron: "40 * * * *"
   # GitHub's own schedule is unreliable (it can skip runs entirely), so also run every
   # time "Update videos" finishes - that one is triggered on time at :00 and :30.
+  # The :00 one finishes at about :01, then this waits until GD updates at :10.
   workflow_run:
     workflows: ["Update videos"]
     types: [completed]
@@ -28,7 +30,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # Always start from the newest main, so a run that waited in the queue
       # sees the data the previous run just saved (and skips if it's already fresh).
