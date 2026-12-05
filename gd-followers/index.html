@@ -110,7 +110,6 @@ canvas.t{display:block;image-rendering:auto}
 .stat{display:inline-flex;align-items:center;gap:max(calc(var(--u)*10),4px)}
 .stat i{display:block;background:center/contain no-repeat;flex:none}
 .stat .fi{width:max(calc(var(--u)*54),22px);aspect-ratio:78/88;background-image:var(--follow)}
-.stat .li{width:max(calc(var(--u)*58),24px);aspect-ratio:101/98;background-image:var(--levels)}
 .nm{text-decoration:none;display:block;border-radius:6px}
 .nm:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .searchbar{position:sticky;top:calc(var(--u)*40);z-index:3;display:flex;padding:max(calc(var(--u)*20),8px) max(calc(var(--u)*40),10px);background:rgb(120,62,30);border-bottom:max(calc(var(--u)*4),2px) solid var(--seam)}
@@ -257,18 +256,17 @@ list.append(empty);
 const P=new Map();   // key -> row state
 function rowFor(key,order){
   let p=P.get(key);if(p){p.order=order;return p}
-  p={key,name:key,order,f:null,shown:null,levels:null,day:0,err:false};
+  p={key,name:key,order,f:null,shown:null,day:0,err:false};
   const el=document.createElement('div');el.className='row';
   el.innerHTML=`<div class="who"><div class="av"><div class="ph"></div></div></div>
   <div class="info-col"><div class="ln l1"><a class="nm" target="_blank" rel="noopener"></a><span class="stat sf"><i class="fi"></i></span></div>
-  <div class="ln l2"><span class="stat sl"><i class="li"></i></span></div></div>`;
+  <div class="ln l2"></div></div>`;
   const a=el.querySelector('.nm');
   p.cName=canvas();a.append(p.cName);
   p.cRank=canvas();el.querySelector('.who').append(p.cRank);
   p.cF=canvas();el.querySelector('.sf').prepend(p.cF);
-  p.cLv=canvas();el.querySelector('.sl').prepend(p.cLv);
   p.cGain=canvas();p.cTag=canvas();el.querySelector('.l2').append(p.cGain,p.cTag);
-  Object.assign(p,{el,a,av:el.querySelector('.av'),sl:el.querySelector('.sl')});
+  Object.assign(p,{el,a,av:el.querySelector('.av')});
   // dropdown arrow + follower graph
   const btn=document.createElement('button');btn.className='drop';btn.setAttribute('aria-expanded','false');
   btn.setAttribute('aria-label','Show follower graph');btn.innerHTML='<i></i>';
@@ -282,7 +280,6 @@ function paintRow(p){
   drawText(p.cName,'gold',p.name,H.name);
   drawText(p.cRank,'gold',p.f==null?'-':p.rank,H.rank);
   drawText(p.cF,'big',fmt(p.shown),H.num);
-  p.sl.hidden=p.levels==null;if(p.levels!=null)drawText(p.cLv,'big',fmt(p.levels),H.small,TINT.cyan);
   const g=p.day;
   p.cGain.hidden=!g;if(g)drawText(p.cGain,'big',(g>0?'+':'')+fmt(g)+' today',H.small,g>0?TINT.green:TINT.red);
   p.cTag.hidden=!p.err;if(p.err)drawText(p.cTag,'big','Not found',H.small,TINT.red);
@@ -408,7 +405,7 @@ function apply(){
   data.players.forEach((d,i)=>{
     const p=rowFor(d.key,i);
     if(d.notFound){p.err=true;return}
-    p.err=false;p.name=d.name;p.levels=d.levels??null;
+    p.err=false;p.name=d.name;
     const old=p.f;p.f=d.followers;p.day=dayGain(d.key,d.followers);
     setIcon(p,d.icon);
     if(revealed&&old!=null&&old!==p.f)tween(p,old,p.f);else p.shown=p.f;
