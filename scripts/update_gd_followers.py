@@ -108,6 +108,12 @@ def fetch_profile(name):
     if txt == "-1":
         return None
     d = json.loads(txt)
+    # GDBrowser sometimes answers a name it can't find with a different account
+    # (e.g. "Zeroniumm" -> Zeronium). Only accept the account with this exact name.
+    norm = lambda n: " ".join(str(n).split()).lower()
+    if d.get("username") and norm(d["username"]) != norm(name):
+        print(f"  {name}: GDBrowser returned {d['username']!r} instead - treating as not found", file=sys.stderr)
+        return None
     return {
         "name": d.get("username") or name,
         "accountID": str(d.get("accountID")),
