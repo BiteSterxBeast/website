@@ -44,7 +44,7 @@ canvas.t{display:block;image-rendering:auto}
 /* like in-game: the tab's notched bottom-left corner sits over the top bar's cyan end cap */
 .tab{position:absolute;left:calc(var(--tw)*36/368);bottom:calc(var(--tw)*-20/368);width:var(--tw);aspect-ratio:368/120;background:var(--tab) 0 0/100% 100% no-repeat;z-index:3;border:0;padding:0;cursor:pointer}
 /* an unselected tab sits behind the top bar, like the brown tabs in-game */
-.tab.off{z-index:1;bottom:calc(var(--tw)*-8/368);background-image:var(--tabOff)}
+.tab.off{z-index:1;background-image:var(--tabOff)}  /* same height as the selected tab, just tucked behind the bar */
 .tab.off:hover{filter:brightness(1.1)}.tab:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:16px}
 .status{display:flex;justify-content:center;margin-top:max(calc(var(--u)*14),6px);min-height:16px}
 /* Global tab sits in the right corner, its notch over the right cyan end cap (like Creators in-game) */
