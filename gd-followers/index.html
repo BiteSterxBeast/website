@@ -88,6 +88,21 @@ canvas.t{display:block;image-rendering:auto}
 .searchbar input:focus{box-shadow:0 0 0 3px #fff}
 .searchbar input::placeholder{color:rgba(255,255,255,.55)}
 .empty{display:grid;place-items:center;padding:40px}
+/* ---- per-player graph dropdown ---- */
+.row{flex-wrap:wrap}
+.drop{position:absolute;right:max(calc(var(--u)*34),10px);top:max(calc(var(--u)*30),10px);width:max(calc(var(--u)*64),30px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer}
+.info-col{padding-right:max(calc(var(--u)*80),36px)}
+.drop i{display:block;width:100%;height:100%;background:var(--arrow) center/70% auto no-repeat;transform:rotate(-90deg);transition:transform .25s}
+.drop[aria-expanded=true] i{transform:rotate(90deg)}
+.drop:hover i{filter:brightness(1.15)}.drop:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+.graph{flex-basis:100%;margin-top:max(calc(var(--u)*16),6px);padding:max(calc(var(--u)*24),10px);border:max(calc(var(--u)*4),3px) solid #000;border-radius:max(calc(var(--u)*24),12px);background:rgba(0,0,0,.28);box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.ghead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:max(calc(var(--u)*16),8px)}
+.gtabs{display:flex;gap:8px}
+.gtab{border:14px solid transparent;border-image:var(--button) 50 fill / 14px stretch;padding:0 4px;background:none;cursor:pointer;filter:grayscale(1) brightness(.75)}
+.gtab[aria-pressed=true]{filter:none}
+.gtab:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+.gbox{position:relative;height:max(calc(var(--u)*300),170px)}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .list.loading>*{display:none!important}
 .loader{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*30),12px);pointer-events:none}
 .loader .bar{width:min(60%,420px);height:max(calc(var(--u)*26),12px);border:3px solid #000;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
@@ -195,6 +210,11 @@ function rowFor(key,order){
   p.cLv=canvas();el.querySelector('.sl').prepend(p.cLv);
   p.cGain=canvas();p.cTag=canvas();el.querySelector('.l2').append(p.cGain,p.cTag);
   Object.assign(p,{el,a,av:el.querySelector('.av'),sl:el.querySelector('.sl')});
+  // dropdown arrow + follower graph
+  const btn=document.createElement('button');btn.className='drop';btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-label','Show follower graph');btn.innerHTML='<i></i>';
+  btn.addEventListener('click',()=>toggleGraph(p));
+  el.append(btn);p.btn=btn;p.range='24h';
   list.insertBefore(el,empty);P.set(key,p);return p;
 }
 
@@ -243,6 +263,75 @@ function setIcon(p,ic){
   img.src='https://gdbrowser.com/icon/icon?'+new URLSearchParams({form:'cube',icon:ic.cube,noUser:1});
 }
 
+
+/* ---------- follower graph ---------- */
+function textImg(font,str,h,tint){const c=canvas();drawText(c,font,str,h,tint);return c}
+function toggleGraph(p){
+  if(p.graph){p.graph.remove();p.graph=null;p.btn.setAttribute('aria-expanded','false');return}
+  const g=document.createElement('div');g.className='graph';
+  g.innerHTML='<div class="ghead"><div class="gtabs"></div></div><div class="gbox"><canvas></canvas></div>';
+  const tabs=g.querySelector('.gtabs');p.gSum=canvas();g.querySelector('.ghead').append(p.gSum);
+  for(const [r,label] of [['24h','24 Hours'],['7d','7 Days']]){
+    const b=document.createElement('button');b.className='gtab';b.dataset.r=r;const lc=canvas();lc.dataset.label=label;b.append(lc);
+    b.addEventListener('click',()=>{p.range=r;drawGraph(p)});tabs.append(b);
+  }
+  p.gCv=g.querySelector('.gbox canvas');
+  p.gCv.addEventListener('pointermove',e=>{p.hover=e.offsetX;drawGraph(p)});
+  p.gCv.addEventListener('pointerleave',()=>{p.hover=null;drawGraph(p)});
+  p.el.append(g);p.graph=g;p.btn.setAttribute('aria-expanded','true');
+  drawGraph(p);
+}
+function series(p){
+  if(!hist||!hist.f[p.key])return[];
+  const span=(p.range==='7d'?7*24:24)*3600e3,end=new Date(hist.slots[hist.slots.length-1]).getTime();
+  const out=[];hist.slots.forEach((s,i)=>{const t=new Date(s).getTime(),v=hist.f[p.key][i];if(v!=null&&t>=end-span)out.push([t,v])});
+  return out;
+}
+const fmtTime=(t,r)=>{const d=new Date(t);return r==='7d'?d.toLocaleDateString('en-US',{weekday:'short'}):d.toLocaleTimeString('en-US',{hour:'numeric'}).replace(' ','')};
+function drawGraph(p){
+  if(!p.graph)return;
+  for(const b of p.graph.querySelectorAll('.gtab')){b.setAttribute('aria-pressed',b.dataset.r===p.range);const lc=b.querySelector('canvas');drawText(lc,'gold',lc.dataset.label,Math.round(H.small*.9))}
+  const pts=series(p),cv=p.gCv,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hh=cv.clientHeight;
+  cv.width=W*dpr;cv.height=Hh*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,Hh);
+  const gain=pts.length>1?pts[pts.length-1][1]-pts[0][1]:0;
+  drawText(p.gSum,'big',pts.length>1?`${gain>=0?'+':''}${fmt(gain)} in ${p.range==='7d'?'7 days':'24 hours'}`:'',H.small,gain>=0?TINT.green:TINT.red);
+  const put=(c,px,py)=>x.drawImage(c,px,py,parseFloat(c.style.width),parseFloat(c.style.height));
+  if(pts.length<2){const m=textImg('big','Not enough data yet - check back in an hour',Math.max(14,H.small*.8),TINT.dim);
+    put(m,(W-parseFloat(m.style.width))/2,Hh/2-10);return}
+  const lh=Math.max(13,Math.round(H.small*.62));
+  const yl=pts.map(q=>q[1]),lo=Math.min(...yl),hi=Math.max(...yl),pad=Math.max(1,(hi-lo)*.12);
+  const y0=lo-pad,y1=hi+pad,L=Math.max(70,lh*5.2),R=10,T=10,B=lh+14;
+  const t0=pts[0][0],t1=pts[pts.length-1][0];
+  const X=t=>L+(W-L-R)*(t-t0)/(t1-t0||1),Y=v=>T+(Hh-T-B)*(1-(v-y0)/(y1-y0||1));
+  // grid + y labels
+  for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3,yy=Math.round(Y(v))+.5;
+    x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;x.beginPath();x.moveTo(L,yy);x.lineTo(W-R,yy);x.stroke();
+    const c=textImg('big',fmt(Math.round(v)),lh);put(c,L-8-parseFloat(c.style.width),yy-lh/2)}
+  // x labels
+  const n=Math.min(p.range==='7d'?7:6,Math.max(2,Math.floor((W-L)/90)));
+  for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n,c=textImg('big',fmtTime(t,p.range),lh,TINT.dim),w=parseFloat(c.style.width);
+    put(c,Math.min(W-R-w,Math.max(L,X(t)-w/2)),Hh-lh-2)}
+  // area + line (black outline under a cyan line, like GD's outlined art)
+  x.beginPath();pts.forEach(([t,v],i)=>i?x.lineTo(X(t),Y(v)):x.moveTo(X(t),Y(v)));
+  const line=new Path2D();pts.forEach(([t,v],i)=>i?line.lineTo(X(t),Y(v)):line.moveTo(X(t),Y(v)));
+  x.lineTo(X(t1),Hh-B);x.lineTo(X(t0),Hh-B);x.closePath();
+  const gr=x.createLinearGradient(0,T,0,Hh-B);gr.addColorStop(0,'rgba(95,240,255,.45)');gr.addColorStop(1,'rgba(95,240,255,0)');x.fillStyle=gr;x.fill();
+  x.lineJoin='round';x.lineCap='round';x.strokeStyle='#000';x.lineWidth=7;x.stroke(line);x.strokeStyle='rgb(95,240,255)';x.lineWidth=3.5;x.stroke(line);
+  // hover readout
+  if(p.hover!=null){
+    let best=pts[0];for(const q of pts)if(Math.abs(X(q[0])-p.hover)<Math.abs(X(best[0])-p.hover))best=q;
+    const bx=X(best[0]),by=Y(best[1]);
+    x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(bx,T);x.lineTo(bx,Hh-B);x.stroke();
+    x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.arc(bx,by,6,0,7);x.fill();x.stroke();
+    const d=new Date(best[0]),lab=d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric'});
+    const c1=textImg('big',fmt(best[1]),lh*1.15),c2=textImg('big',lab,lh*.9,TINT.dim);
+    const bw=Math.max(parseFloat(c1.style.width),parseFloat(c2.style.width))+20,bh=lh*2.3+14;
+    const bxp=Math.min(W-R-bw,Math.max(L,bx+12>W-R-bw?bx-bw-12:bx+12)),byp=Math.max(T,Math.min(Hh-B-bh,by-bh-10));
+    x.fillStyle='rgba(40,20,8,.92)';x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.roundRect(bxp,byp,bw,bh,10);x.fill();x.stroke();
+    put(c1,bxp+10,byp+7);put(c2,bxp+10,byp+9+lh*1.2);
+  }
+}
+
 /* ---------- data (collected hourly by GitHub Actions, see scripts/update_gd_followers.py) ---------- */
 let data=null,hist=null,revealed=false,failed=false,query='';
 async function getJSON(name){const r=await fetch(name+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -273,7 +362,7 @@ async function load(){
     const [d,h]=await Promise.all([getJSON('data.json'),getJSON('history.json').catch(()=>null)]);
     const changed=!data||d.updated!==data.updated;
     data=d;hist=h;failed=false;
-    if(changed){apply();render()}
+    if(changed){apply();render();for(const p of P.values())drawGraph(p)}
     if(!revealed){revealed=true;list.classList.remove('loading');$('loader').hidden=true;render()}
   }catch(e){failed=true}
   status();
@@ -312,7 +401,7 @@ function status(){
   stC.hidden=false;
   const ago=Math.round((Date.now()-new Date(data.updated))/60000);
   const next=Math.max(0,Math.round((nextUpdate()-Date.now())/60000));
-  const t=`Updated ${ago<1?'just now':ago+' min ago'} - next in ${next} min`;
+  const t=`Updated ${ago<1?'just now':ago+' min ago'}`+(frame.clientWidth>600?` - next in ${next} min`:'');
   drawText(stC,'big',t,H.status,ago>90?'rgb(255,200,60)':TINT.green);
 }
 
@@ -325,7 +414,7 @@ $('okBtn').addEventListener('click',()=>{$('pop').hidden=true});
 $('pop').addEventListener('click',e=>{if(e.target.id==='pop')$('pop').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').hidden=true});
 
-let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{sizes();render();status()},80)});
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{sizes();render();status();for(const p of P.values())drawGraph(p)},80)});
 ready.then(()=>{
   sizes();
   for(const c of document.querySelectorAll('canvas[data-gold]'))drawText(c,'gold',c.dataset.gold,+c.dataset.h);
