@@ -28,8 +28,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
+      # Always start from the newest main, so a run that waited in the queue
+      # sees the data the previous run just saved (and skips if it's already fresh).
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-python@v6
         with:
@@ -47,6 +52,11 @@ jobs:
             echo "Nothing new."
           else
             git commit -m "Update GD followers"
-            git pull --rebase
-            git push
+            # If another run saved data.json meanwhile, keep this run's (newer) numbers.
+            for i in 1 2 3; do
+              git pull --rebase -X theirs && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
           fi
