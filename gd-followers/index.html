@@ -86,6 +86,25 @@ canvas.t{display:block;image-rendering:auto}
 .list::-webkit-scrollbar{display:none}
 .fbot{position:relative;z-index:2;width:calc(100% * 1556/1576);margin-inline:auto;aspect-ratio:1556/170;background:var(--bottom) 0 0/100% 100% no-repeat;flex:none}
 </style>
+<style>
+/* ---- Top growing (last 24 h) box, beside the board on wide screens ---- */
+.grow{position:fixed;z-index:4;padding:4px 2px 6px;border:32px solid transparent;border-image:var(--square) 90 fill / 32px stretch;display:flex;flex-direction:column;align-items:center;gap:6px}
+.grow .gt{display:flex;flex-direction:column;align-items:center;gap:4px;margin:-14px 0 4px}
+.grow ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:4px}
+.grow li button{width:100%;display:grid;grid-template-columns:var(--gr) var(--gc) 1fr;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:12px;background:rgba(0,0,0,.18);cursor:pointer;text-align:left}
+.grow li:nth-child(even) button{background:rgba(0,0,0,.08)}
+.grow li button:hover{background:rgba(255,255,255,.12)}
+.grow li button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.grow .rk{justify-self:center}
+.grow .cb{width:var(--gc);aspect-ratio:1;display:grid;place-items:center}.grow .cb canvas,.grow .cb img{max-width:100%;max-height:100%}
+.grow .tx{display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.grow .none{padding:10px 0}
+/* medium screens: make room on the left for the box */
+body.growside .stage{padding-left:var(--gw);padding-right:150px}
+body.growside .frame{width:min(1180px,calc(100vw - var(--gw) - 160px))}
+body.growside .find{right:38px}
+</style>
+<aside class="grow" id="grow" hidden aria-label="Top growing players, last 24 hours"><div class="gt"><canvas class="t" id="growT"></canvas><canvas class="t" id="growS"></canvas></div><ol id="growL"></ol></aside>
 <main class="stage">
   <div class="frame" id="frame">
     <div class="head"><button class="tab" id="tabTop" aria-label="Top 100" aria-pressed="true"></button><a class="req" href="https://forms.gle/qgJNP4Gpy4Yyy53y8" target="_blank" rel="noopener" aria-label="Request a player"><canvas id="reqC"></canvas></a><button class="tab globaltab off" id="tabGlobal" aria-label="Global" aria-pressed="false"></button></div>
@@ -437,6 +456,7 @@ function render(){
     paintRow(p);
   }
   empty.hidden=shown>0||!revealed;if(!shown)drawText(emptyC,'big','No players found',H.num);
+  renderGrow();
   if(!revealed||reduce)return;
   for(const p of order){
     if(p.el.hidden)continue;
@@ -488,6 +508,57 @@ function drawReq(){
   x.drawImage(t,(w-tw)/2,(h-th)/2-h*.02,tw,th);
 }
 
+
+/* ---------- Top growing box: the 5 biggest gains over the last 24 h, from history.json ---------- */
+const grow=$('grow'),growL=$('growL');const growSlots=[];let growRetry=0;
+function growLayout(){
+  const vw=innerWidth,centered=(vw-Math.min(1180,vw-150))/2,GW=330;
+  const side=centered<300&&vw>=1200;
+  if(document.body.classList.contains('growside')!==side){document.body.style.setProperty('--gw',GW+'px');document.body.classList.toggle('growside',side)}
+  grow.hidden=!revealed||(centered<300&&!side);if(grow.hidden)return null;
+  const fr=frame.getBoundingClientRect(),space=fr.left;
+  const w=side?GW-40:Math.min(380,space-48);
+  grow.style.width=w+'px';grow.style.left=Math.max(12,(space-w)/2)+'px';
+  grow.style.top=(fr.top+fr.height/2)+'px';grow.style.transform='translateY(-50%)';
+  return w;
+}
+function renderGrow(){
+  const w=growLayout();if(w==null)return;
+  const k=w/340,hT=Math.round(38*k),hName=Math.round(28*k),hNum=Math.round(25*k),hRank=Math.round(28*k),cube=Math.round(54*k);
+  grow.style.setProperty('--gr',Math.round(28*k)+'px');grow.style.setProperty('--gc',cube+'px');
+  drawText($('growT'),'gold','Top Growing',hT);
+  drawText($('growS'),'big','Last 24 hours',Math.round(19*k),TINT.dim);
+  const top=[...P.values()].filter(p=>p.f!=null&&p.day>0).sort((a,b)=>b.day-a.day).slice(0,5);
+  if(!top.length){growL.innerHTML='<li class="none"></li>';const c=canvas();drawText(c,'big','No gains yet',hNum,TINT.dim);growL.firstChild.append(c);growSlots.length=0;return}
+  if(growL.querySelector('.none'))growL.innerHTML='';
+  top.forEach((p,i)=>{
+    let g=growSlots[i];
+    if(!g){const li=document.createElement('li');li.innerHTML='<button><canvas class="t rk"></canvas><div class="cb"></div><div class="tx"><canvas class="t"></canvas><canvas class="t"></canvas></div></button>';
+      growL.append(li);const cs=li.querySelectorAll('canvas');
+      g=growSlots[i]={li,btn:li.querySelector('button'),rk:cs[0],cb:li.querySelector('.cb'),nm:cs[1],gn:cs[2]};
+      g.btn.addEventListener('click',()=>g.p&&jumpTo(g.p));}
+    g.p=p;g.btn.setAttribute('aria-label',`${p.name}, +${fmt(p.day)} followers in the last 24 hours`);
+    drawText(g.rk,'gold',i+1,hRank);
+    drawText(g.nm,'gold',p.name,hName);const nw=parseFloat(g.nm.style.width),nameMax=g.nm.parentElement.clientWidth-2;
+    if(nw>nameMax)drawText(g.nm,'gold',p.name,Math.max(12,Math.floor(hName*nameMax/nw)));
+    drawText(g.gn,'big','+'+fmt(p.day),hNum,TINT.green);
+    const src=p.av.firstElementChild;
+    if(g.iconKey!==p.iconKey+'|'+cube){g.iconKey=p.iconKey+'|'+cube;
+      if(src&&src.tagName==='CANVAS'){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.style.width=c.style.height=cube+'px';g.cb.replaceChildren(c);
+        if(!src.width||!c.getContext('2d').getImageData(src.width/2,src.height/2,1,1).data[3])g.iconKey=null;}   // cube still loading: retry next render
+      else if(src&&src.tagName==='IMG'){const im=src.cloneNode();im.style.width=im.style.height=cube+'px';im.style.objectFit='contain';g.cb.replaceChildren(im)}else g.iconKey=null;
+      if(g.iconKey==null&&!growRetry)growRetry=setTimeout(()=>{growRetry=0;renderGrow()},1500);}
+  });
+  while(growSlots.length>top.length){growSlots.pop().li.remove()}
+}
+// clicking a name in the box scrolls the board to that player
+function jumpTo(p){
+  if(query||!bar.hidden){q.value='';query='';bar.hidden=true}
+  if(view==='top'&&p.rank>100)setView('global');else render();
+  list.scrollTo({top:Math.max(0,p.el.offsetTop-list.clientHeight/3),behavior:reduce?'auto':'smooth'});
+  p.el.classList.add('hot');setTimeout(()=>p.el.classList.remove('hot'),300);
+}
+
 /* ---------- Top 100 / Global tabs ---------- */
 let view=location.hash==='#global'?'global':'top';
 function setView(v){
@@ -534,6 +605,7 @@ $('cNext').addEventListener('click',()=>showCredit(cPage+1));
 $('cpop').addEventListener('click',e=>{if(e.target.id==='cpop')$('cpop').hidden=true});
 document.addEventListener('keydown',e=>{if($('cpop').hidden)return;if(e.key==='Escape')$('cpop').hidden=true;if(e.key==='ArrowLeft')showCredit(cPage-1);if(e.key==='ArrowRight')showCredit(cPage+1)});
 
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderGrow,80)});
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{sizes();render();status();drawReq();for(const p of P.values())drawGraph(p)},80)});
 ready.then(()=>greyImg.decode().catch(()=>{})).then(()=>{
   sizes();setView(view);
