@@ -2,11 +2,16 @@ name: Update GD followers
 
 on:
   schedule:
-    # GD updates follower counts once an hour at about :10, so grab them at :12.
-    # The :40 run is a backup in case GitHub runs the first one late.
+    # Geometry Dash updates follower counts once an hour at about :10,
+    # so grab them at :12. The :40 run is a backup in case GitHub runs the first one late.
     - cron: "12 * * * *"
     - cron: "40 * * * *"
-  workflow_dispatch:
+  # GitHub's own schedule is unreliable (it can skip runs entirely), so also run every
+  # time "Update videos" finishes - that one is triggered on time at :00 and :30.
+  workflow_run:
+    workflows: ["Update videos"]
+    types: [completed]
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
   push:
     paths:
       - gd-followers/players.txt
