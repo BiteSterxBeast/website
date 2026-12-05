@@ -117,7 +117,7 @@ body.growside .find{right:38px}
 
 <style>
 .row{position:relative;display:flex;align-items:center;gap:max(calc(var(--u)*40),10px);padding:max(calc(var(--u)*22),8px) max(calc(var(--u)*40),10px);background:var(--rowA);border-top:max(calc(var(--u)*3),2px) solid var(--seam);transition:background-color 1.4s}
-.row:nth-child(even of .row:not([hidden])){background:var(--rowB)}
+.row.alt{background:var(--rowB)}
 .row.hot{background:var(--hot)!important;transition:none}
 .who{flex:none;width:max(calc(var(--u)*150),56px);display:flex;flex-direction:column;align-items:center;gap:max(calc(var(--u)*8),3px)}
 .av{width:max(calc(var(--u)*110),44px);aspect-ratio:1;display:grid;place-items:center}
@@ -137,7 +137,7 @@ body.growside .find{right:38px}
 .searchbar input::placeholder{color:rgba(255,255,255,.55)}
 .empty{display:grid;place-items:center;padding:40px}
 /* ---- per-player graph dropdown ---- */
-.row{flex-wrap:wrap}
+.row{flex-wrap:wrap;content-visibility:auto;contain-intrinsic-size:auto 160px}
 .drop{position:absolute;right:max(calc(var(--u)*34),10px);top:max(calc(var(--u)*30),10px);width:max(calc(var(--u)*64),30px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer}
 .info-col{padding-right:max(calc(var(--u)*80),36px)}
 .drop i{display:block;width:100%;height:100%;background:var(--arrow) center/70% auto no-repeat;transform:rotate(-90deg);transition:transform .25s}
@@ -424,7 +424,7 @@ function apply(){
   data.players.forEach((d,i)=>{
     const p=rowFor(d.key,i);
     if(d.notFound){p.err=true;return}
-    p.err=false;p.name=d.name;
+    p.err=false;if(p.name!==d.name){p.name=d.name;p.lc=null}
     const old=p.f;p.f=d.followers;p.day=dayGain(d.key,d.followers);
     setIcon(p,d.icon);
     if(revealed&&old!=null&&old!==p.f)tween(p,old,p.f);else p.shown=p.f;
@@ -455,6 +455,7 @@ function render(){
     const vis=inView&&(!query||p.name.toLowerCase().includes(query));p.el.hidden=!vis;if(vis)shown++;
     paintRow(p);
   }
+  zebra();
   empty.hidden=shown>0||!revealed;if(!shown)drawText(emptyC,'big','No players found',H.num);
   renderGrow();
   if(!revealed||reduce)return;
@@ -484,8 +485,20 @@ function status(){
 
 /* ---------- controls ---------- */
 const q=$('q');
-q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();render()});
-$('findBtn').addEventListener('click',()=>{bar.hidden=!bar.hidden;if(!bar.hidden){list.scrollTop=0;q.focus()}else{q.value='';query='';render()}});
+let qf=0;
+function filter(){
+  qf=0;let shown=0;
+  for(const p of P.values()){
+    const vis=(view==='global'||(p.f!=null&&p.rank<=100))&&(!query||(p.lc||(p.lc=p.name.toLowerCase())).includes(query));
+    if(p.el.hidden===vis)p.el.hidden=!vis;if(vis)shown++;
+  }
+  zebra();
+  empty.hidden=shown>0||!revealed;if(!shown)drawText(emptyC,'big','No players found',H.num);
+}
+// alternate row colours over the rows that are showing (a CSS :nth-child(of) rule did this, but it was slow)
+function zebra(){let i=0;for(const el of list.children){if(el.hidden||!el.classList.contains('row'))continue;const a=(i++&1)===1;if(el.classList.contains('alt')!==a)el.classList.toggle('alt',a)}}
+q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();list.scrollTop=0;if(!qf)qf=requestAnimationFrame(filter)});
+$('findBtn').addEventListener('click',()=>{bar.hidden=!bar.hidden;if(!bar.hidden){list.scrollTop=0;q.focus()}else{q.value='';query='';filter()}});
 $('infoBtn').addEventListener('click',()=>{$('pop').hidden=false;$('okBtn').focus()});
 $('okBtn').addEventListener('click',()=>{$('pop').hidden=true});
 $('pop').addEventListener('click',e=>{if(e.target.id==='pop')$('pop').hidden=true});
