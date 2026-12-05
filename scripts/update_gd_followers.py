@@ -3,25 +3,29 @@ Updates gd-followers/data.json and gd-followers/history.json for bitesterxbeast.
 
 - Reads the player list from gd-followers/players.txt (one GD username per line).
 - Fetches each player's in-game follower count, icon and colours from GDBrowser.
-  If GDBrowser can't be reached, it falls back to Geometry Dash's own servers for the
-  follower counts (and keeps the last known icon).
-- Level counts barely change, so they're refreshed once every 24 hours.
+- Level counts barely change, so only a slice of players get theirs refreshed each run
+  (everyone is refreshed about once a day).
 - Saves one snapshot per hour to history.json (last 8 days) so the page can show
   real "+N in the last hour" and "+N today" gains.
 
-Geometry Dash itself only updates follower counts once an hour (about 10 past the hour),
-so this runs on GitHub Actions at :12 and again at :40 as a backup
-(see .github/workflows/update-gd-followers.yml). Uses only the Python standard library.
+Rate limits: GDBrowser allows about 300 requests per window and tells us how many are
+left (x-ratelimit-remaining / x-ratelimit-reset headers). This script goes one request
+at a time, watches those headers, and waits for the window to reset instead of getting
+blocked. A 429 just means "wait and retry", never "player not found".
+
+Geometry Dash only updates follower counts once an hour (about 10 past), so if the saved
+data is already newer than the last :10 update, a scheduled run exits without fetching.
+Runs on GitHub Actions (see .github/workflows/update-gd-followers.yml).
+Uses only the Python standard library.
 """
 
 import json
-import re
+import os
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,40 +36,79 @@ DATA_FILE = DIR / "data.json"
 HISTORY_FILE = DIR / "history.json"
 
 GDBROWSER = "https://gdbrowser.com"
-BOOMLINGS = "https://www.boomlings.com/database/"
-SECRET = "Wmfd2893gb7"  # Geometry Dash's public "common secret", not a password
+LEVELS_PER_RUN = 40          # level counts refreshed per run (~24 runs a day covers everyone)
 LEVELS_EVERY = timedelta(hours=24)
 HISTORY_DAYS = 8
-WORKERS = 3
+GAP = 0.35                   # seconds between requests, even when the limit has room
+KEEP_SPARE = 10              # stop this many requests short of the limit, then wait for the reset
+MAX_RUNTIME = 25 * 60        # give up (and save what we have) after 25 minutes
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 (bitesterxbeast.com gd-followers)",
 }
 
+START = time.time()
+stats = {"requests": 0, "waited": 0.0}
 
-def get(url, data=None, headers=HEADERS, tries=3):
-    body = urllib.parse.urlencode(data).encode() if data else None
+
+class OutOfTime(Exception):
+    pass
+
+
+def wait_for_reset(reset_header, retry_after=None):
+    """Sleep until GDBrowser's rate-limit window resets."""
+    now = time.time()
+    if retry_after:
+        delay = float(retry_after)
+    elif reset_header:
+        reset = float(reset_header)
+        delay = reset - now if reset > 1e9 else reset   # epoch seconds or seconds-left
+    else:
+        delay = 60
+    delay = min(max(delay, 1), 310) + 2
+    if time.time() + delay - START > MAX_RUNTIME:
+        raise OutOfTime()
+    print(f"  rate limit: waiting {delay:.0f}s", flush=True)
+    stats["waited"] += delay
+    time.sleep(delay)
+
+
+def get(path, tries=4):
+    """GET a GDBrowser API path, staying under the rate limit. Returns text, or '-1' if not found."""
+    url = GDBROWSER + path
     for attempt in range(tries):
+        if time.time() - START > MAX_RUNTIME:
+            raise OutOfTime()
+        time.sleep(GAP)
+        stats["requests"] += 1
         try:
-            req = urllib.request.Request(url, data=body, headers=headers)
-            with urllib.request.urlopen(req, timeout=20) as r:
-                return r.read().decode("utf-8", "replace").strip()
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                body = r.read().decode("utf-8", "replace").strip()
+                left = r.headers.get("x-ratelimit-remaining")
+                if left is not None and int(left) <= KEEP_SPARE:
+                    wait_for_reset(r.headers.get("x-ratelimit-reset"))
+                return body
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return "-1"
+            if e.code == 429:
+                wait_for_reset(e.headers.get("x-ratelimit-reset"), e.headers.get("retry-after"))
+                continue          # a rate limit is never the player's fault - just retry
             if attempt == tries - 1:
                 raise
+        except OutOfTime:
+            raise
         except Exception:
             if attempt == tries - 1:
                 raise
-        time.sleep(2 * (attempt + 1))
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError("gave up after retries")
 
 
-# ---------- GDBrowser (main source) ----------
-
-def from_gdbrowser(name):
-    txt = get(f"{GDBROWSER}/api/profile/{urllib.parse.quote(name)}")
+def fetch_profile(name):
+    txt = get(f"/api/profile/{urllib.parse.quote(name)}")
     if txt == "-1":
         return None
     d = json.loads(txt)
@@ -84,8 +127,8 @@ def from_gdbrowser(name):
     }
 
 
-def levels_from_gdbrowser(player_id):
-    txt = get(f"{GDBROWSER}/api/search/{urllib.parse.quote(player_id)}?user&count=10")
+def fetch_levels(player_id):
+    txt = get(f"/api/search/{urllib.parse.quote(player_id)}?user&count=10")
     if txt == "-1":
         return 0
     arr = json.loads(txt)
@@ -95,47 +138,17 @@ def levels_from_gdbrowser(player_id):
     return len(arr)
 
 
-# ---------- Geometry Dash servers (fallback) ----------
-
-def parse_gd(txt):
-    parts = txt.split(":")
-    return {parts[i]: parts[i + 1] for i in range(0, len(parts) - 1, 2)}
-
-
-def from_boomlings(name, known):
-    """Follower count straight from GD. Needs the account ID (looked up by name if unknown)."""
-    gd_headers = {"User-Agent": ""}  # GD's servers reject normal browser user agents
-    account_id = (known or {}).get("accountID")
-    if not account_id:
-        txt = get(BOOMLINGS + "getGJUsers20.php", {"secret": SECRET, "str": name}, gd_headers)
-        if txt.startswith("-1"):
-            return None
-        u = parse_gd(txt.split("|")[0].split("#")[0])
-        account_id = u.get("16")
-    txt = get(BOOMLINGS + "getGJUserInfo20.php",
-              {"secret": SECRET, "targetAccountID": account_id}, gd_headers)
-    if txt.startswith("-1"):
-        return None
-    u = parse_gd(txt)
-    out = dict(known or {})
-    out.update({
-        "name": u.get("1") or name,
-        "accountID": str(account_id),
-        "playerID": u.get("2") or out.get("playerID"),
-        "followers": int(u["67"]),
-    })
-    out.setdefault("icon", {"cube": int(u.get("21") or 1), "col1": None, "col2": None,
-                            "glow": u.get("28") == "1", "colG": None})
-    return out
-
-
-# ---------- main ----------
-
 def load(path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return default
+
+
+def last_gd_update(now):
+    """The most recent :10 past the hour (when GD refreshes follower counts)."""
+    t = now.replace(minute=10, second=0, microsecond=0)
+    return t if t <= now else t - timedelta(hours=1)
 
 
 def main():
@@ -145,61 +158,81 @@ def main():
     known = {p["key"]: p for p in old.get("players", [])}
     now = datetime.now(timezone.utc)
 
-    def fetch(name):
+    # Scheduled runs skip if we already have this hour's GD numbers for everyone.
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    try:
+        fresh = datetime.fromisoformat(old["updated"]) > last_gd_update(now)
+    except Exception:
+        fresh = False
+    missing = [n for n in names if n not in known]
+    if fresh and not missing and event not in ("push", "workflow_dispatch"):
+        print("Already have this hour's counts - nothing to do.")
+        return
+
+    # Level counts: refresh the stalest ones first, a limited number per run.
+    def lv_age(n):
+        c = (known.get(n) or {}).get("levelsChecked")
+        return datetime.fromisoformat(c) if c else datetime.min.replace(tzinfo=timezone.utc)
+    level_queue = set(sorted((n for n in names if now - lv_age(n) > LEVELS_EVERY), key=lv_age)[:LEVELS_PER_RUN])
+
+    # Newly added players first so they show up as soon as possible, then everyone else.
+    order = missing + [n for n in names if n in known]
+    results, counts, out_of_time = {}, {}, False
+    for name in order:
         prev = known.get(name)
-        source = "gdbrowser"
         try:
-            p = from_gdbrowser(name)
+            p = fetch_profile(name)
+        except OutOfTime:
+            out_of_time = True
+            break
         except Exception as e:
-            print(f"  GDBrowser failed for {name}: {e}", file=sys.stderr)
-            try:
-                p, source = from_boomlings(name, prev), "boomlings"
-            except Exception as e2:
-                print(f"  GD servers failed for {name}: {e2}", file=sys.stderr)
-                return name, prev, "failed"   # keep last known numbers
+            print(f"  failed for {name}: {e}", file=sys.stderr)
+            counts["failed"] = counts.get("failed", 0) + 1
+            continue                      # keep last known numbers (if any) below
         if p is None:
-            return name, None, "not found"
+            results[name] = {"key": name, "name": name, "notFound": True}
+            counts["not found"] = counts.get("not found", 0) + 1
+            continue
         p["key"] = name
-        # level counts: reuse unless it's been a day
-        last = prev.get("levelsChecked") if prev else None
-        stale = not last or now - datetime.fromisoformat(last) > LEVELS_EVERY
-        if prev and not stale:
-            p["levels"], p["levelsChecked"] = prev.get("levels"), last
-        elif source == "gdbrowser" and p.get("playerID"):
+        p["levels"], p["levelsChecked"] = (prev or {}).get("levels"), (prev or {}).get("levelsChecked")
+        if name in level_queue and p.get("playerID"):
             try:
-                p["levels"], p["levelsChecked"] = levels_from_gdbrowser(p["playerID"]), now.isoformat()
+                p["levels"], p["levelsChecked"] = fetch_levels(p["playerID"]), now.isoformat()
+            except OutOfTime:
+                out_of_time = True
             except Exception:
-                p["levels"], p["levelsChecked"] = (prev or {}).get("levels"), last
-        return name, p, source
+                pass
+        results[name] = p
+        counts["ok"] = counts.get("ok", 0) + 1
+        if out_of_time:
+            break
 
-    with ThreadPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(fetch, names))
-
-    players, counts = [], {}
-    for name, p, source in results:
-        counts[source] = counts.get(source, 0) + 1
-        if p:
-            players.append(p)
-        else:
-            players.append({"key": name, "name": name, "notFound": True})
-    print("Sources:", counts)
-    if counts.get("failed", 0) + counts.get("not found", 0) == len(names):
-        sys.exit("Couldn't reach any data source - keeping the old files.")
+    # Anyone we didn't get to this run keeps their last known numbers.
+    players = []
+    for name in names:
+        if name in results:
+            players.append(results[name])
+        elif name in known:
+            players.append(known[name])
+    print("Results:", counts, f"| requests: {stats['requests']}, waited {stats['waited']:.0f}s",
+          "| ran out of time" if out_of_time else "")
+    if not counts.get("ok"):
+        sys.exit("Couldn't fetch anyone - keeping the old files.")
 
     DATA_FILE.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"),
                                      "players": players}, separators=(",", ":")), encoding="utf-8")
 
     # one history snapshot per hour slot (GD updates at ~:10, so slots start at :10)
     hist = load(HISTORY_FILE, {"slots": [], "f": {}})
-    slot = (now - timedelta(minutes=10)).replace(minute=10, second=0, microsecond=0).isoformat()
+    slot = last_gd_update(now).isoformat()
     if hist["slots"] and hist["slots"][-1] == slot:
-        idx = len(hist["slots"]) - 1          # a backup run in the same hour overwrites it
+        idx = len(hist["slots"]) - 1          # a later run in the same hour overwrites it
     else:
         hist["slots"].append(slot)
         idx = len(hist["slots"]) - 1
     for p in players:
-        if p.get("notFound"):
-            continue
+        if p.get("notFound") or p["key"] not in results:
+            continue                          # only record numbers fetched this run
         row = hist["f"].setdefault(p["key"], [])
         row.extend([None] * (idx + 1 - len(row)))
         row[idx] = p["followers"]
