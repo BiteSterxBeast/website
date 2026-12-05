@@ -3,8 +3,6 @@ Updates gd-followers/data.json and gd-followers/history.json for bitesterxbeast.
 
 - Reads the player list from gd-followers/players.txt (one GD username per line).
 - Fetches each player's in-game follower count, icon and colours from GDBrowser.
-- Level counts barely change, so only a slice of players get theirs refreshed each run
-  (everyone is refreshed about once a day).
 - Saves one snapshot per hour to history.json (last 8 days) so the page can show
   real "+N in the last hour" and "+N today" gains.
 
@@ -36,8 +34,6 @@ DATA_FILE = DIR / "data.json"
 HISTORY_FILE = DIR / "history.json"
 
 GDBROWSER = "https://gdbrowser.com"
-LEVELS_PER_RUN = 40          # level counts refreshed per run (~24 runs a day covers everyone)
-LEVELS_EVERY = timedelta(hours=24)
 HISTORY_DAYS = 8
 GAP = 0.35                   # seconds between requests, even when the limit has room
 KEEP_SPARE = 10              # stop this many requests short of the limit, then wait for the reset
@@ -127,17 +123,6 @@ def fetch_profile(name):
     }
 
 
-def fetch_levels(player_id):
-    txt = get(f"/api/search/{urllib.parse.quote(player_id)}?user&count=10")
-    if txt == "-1":
-        return 0
-    arr = json.loads(txt)
-    for lvl in arr:
-        if isinstance(lvl, dict) and lvl.get("results") is not None:
-            return int(lvl["results"])
-    return len(arr)
-
-
 def load(path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -169,17 +154,10 @@ def main():
         print("Already have this hour's counts - nothing to do.")
         return
 
-    # Level counts: refresh the stalest ones first, a limited number per run.
-    def lv_age(n):
-        c = (known.get(n) or {}).get("levelsChecked")
-        return datetime.fromisoformat(c) if c else datetime.min.replace(tzinfo=timezone.utc)
-    level_queue = set(sorted((n for n in names if now - lv_age(n) > LEVELS_EVERY), key=lv_age)[:LEVELS_PER_RUN])
-
     # Newly added players first so they show up as soon as possible, then everyone else.
     order = missing + [n for n in names if n in known]
     results, counts, out_of_time = {}, {}, False
     for name in order:
-        prev = known.get(name)
         try:
             p = fetch_profile(name)
         except OutOfTime:
@@ -194,18 +172,8 @@ def main():
             counts["not found"] = counts.get("not found", 0) + 1
             continue
         p["key"] = name
-        p["levels"], p["levelsChecked"] = (prev or {}).get("levels"), (prev or {}).get("levelsChecked")
-        if name in level_queue and p.get("playerID"):
-            try:
-                p["levels"], p["levelsChecked"] = fetch_levels(p["playerID"]), now.isoformat()
-            except OutOfTime:
-                out_of_time = True
-            except Exception:
-                pass
         results[name] = p
         counts["ok"] = counts.get("ok", 0) + 1
-        if out_of_time:
-            break
 
     # Anyone we didn't get to this run keeps their last known numbers.
     players = []
@@ -213,7 +181,7 @@ def main():
         if name in results:
             players.append(results[name])
         elif name in known:
-            players.append(known[name])
+            players.append({k: v for k, v in known[name].items() if k not in ("levels", "levelsChecked")})
     print("Results:", counts, f"| requests: {stats['requests']}, waited {stats['waited']:.0f}s",
           "| ran out of time" if out_of_time else "")
     if not counts.get("ok"):
