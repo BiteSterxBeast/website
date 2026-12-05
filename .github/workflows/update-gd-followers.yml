@@ -1,0 +1,47 @@
+name: Update GD followers
+
+on:
+  schedule:
+    # GD updates follower counts once an hour at about :10, so grab them at :12.
+    # The :40 run is a backup in case GitHub runs the first one late.
+    - cron: "12 * * * *"
+    - cron: "40 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - gd-followers/players.txt
+      - scripts/update_gd_followers.py
+      - .github/workflows/update-gd-followers.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gd-followers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Fetch follower counts
+        run: python scripts/update_gd_followers.py
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gd-followers/data.json gd-followers/history.json
+          if git diff --staged --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Update GD followers"
+            git pull --rebase
+            git push
+          fi
