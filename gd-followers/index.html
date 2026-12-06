@@ -88,7 +88,18 @@ canvas.t{display:block;image-rendering:auto}
 </style>
 <style>
 /* ---- Top growing (last 24 h) box, beside the board on wide screens ---- */
-.grow{position:fixed;z-index:4;padding:4px 2px 6px;border:32px solid transparent;border-image:var(--square) 90 fill / 32px stretch;display:flex;flex-direction:column;align-items:center;gap:6px}
+.side{position:fixed;z-index:4;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 108px);overflow-y:auto;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.stats{position:relative;padding:4px 2px 6px;border:32px solid transparent;border-image:var(--square) 90 fill / 32px stretch;display:flex;flex-direction:column;gap:8px}
+.stats .sr{display:flex;flex-direction:column;gap:3px}
+.stats .drop{right:-14px;top:-14px;width:40px}
+.stats .graph{margin-top:6px;padding:10px;border-width:3px}
+.stats .gtab{border-width:9px;border-image-width:9px;padding:0 1px}
+.stats .gtabs{gap:4px}
+.stats .ghead{gap:6px}
+.stats .glink{width:40px}
+.stats .gbox{height:170px}
+.grow{padding:4px 2px 6px;border:32px solid transparent;border-image:var(--square) 90 fill / 32px stretch;display:flex;flex-direction:column;align-items:center;gap:6px}
 .grow .gt{display:flex;flex-direction:column;align-items:center;gap:4px;margin:-14px 0 4px}
 .grow ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:4px}
 .grow li button{width:100%;display:grid;grid-template-columns:var(--gr) var(--gc) 1fr;align-items:center;gap:10px;padding:6px 8px;border:0;border-radius:12px;background:rgba(0,0,0,.18);cursor:pointer;text-align:left}
@@ -104,7 +115,7 @@ body.growside .stage{padding-left:var(--gw);padding-right:150px}
 body.growside .frame{width:min(1180px,calc(100vw - var(--gw) - 160px))}
 body.growside .find{right:38px}
 </style>
-<aside class="grow" id="grow" hidden aria-label="Top growing players, last 24 hours"><div class="gt"><canvas class="t" id="growT"></canvas><canvas class="t" id="growS"></canvas></div><ol id="growL"></ol></aside>
+<div class="side" id="side" hidden><aside class="stats" id="stats" aria-label="Tracker totals"><div class="sr"><canvas class="t" id="stL1"></canvas><canvas class="t" id="stV1"></canvas></div><div class="sr"><canvas class="t" id="stL2"></canvas><canvas class="t" id="stV2"></canvas></div><canvas class="t" id="stDay"></canvas><button class="drop" id="stDrop" aria-expanded="false" aria-label="Show total followers graph"><i></i></button></aside><aside class="grow" id="grow" aria-label="Top growing players, last 24 hours"><div class="gt"><canvas class="t" id="growT"></canvas><canvas class="t" id="growS"></canvas></div><ol id="growL"></ol></aside></div>
 <main class="stage">
   <div class="frame" id="frame">
     <div class="head"><button class="tab" id="tabTop" aria-label="Top 100" aria-pressed="true"></button><a class="req" href="https://forms.gle/qgJNP4Gpy4Yyy53y8" target="_blank" rel="noopener" aria-label="Request a player"><canvas id="reqC"></canvas></a><button class="tab globaltab off" id="tabGlobal" aria-label="Global" aria-pressed="false"></button></div>
@@ -375,18 +386,19 @@ function series(p){
 }
 const fmtTime=(t,r)=>{const d=new Date(t);return r==='7d'?d.toLocaleDateString('en-US',{weekday:'short'}):d.toLocaleTimeString('en-US',{hour:'numeric'}).replace(' ','')};
 function drawGraph(p){
+  const HS=H.small*(p.ts||1);
   if(!p.graph)return;
-  for(const b of p.graph.querySelectorAll('.gtab')){b.setAttribute('aria-pressed',b.dataset.r===p.range);const lc=b.querySelector('canvas');drawText(lc,'gold',lc.dataset.label,Math.round(H.small*.9))}
+  for(const b of p.graph.querySelectorAll('.gtab')){b.setAttribute('aria-pressed',b.dataset.r===p.range);const lc=b.querySelector('canvas');drawText(lc,'gold',lc.dataset.label,Math.round(HS*.9))}
   const pts=series(p),cv=p.gCv,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,Hh=cv.clientHeight;
   cv.width=W*dpr;cv.height=Hh*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,Hh);
   const gain=pts.length>1?pts[pts.length-1][1]-pts[0][1]:0;
-  drawText(p.gSum,'big',pts.length>1?`${gain>=0?'+':''}${fmt(gain)} in ${p.range==='7d'?'7 days':'24 hours'}`:'',H.small,gain>=0?TINT.green:TINT.red);
+  drawText(p.gSum,'big',pts.length>1?`${gain>=0?'+':''}${fmt(gain)} in ${p.range==='7d'?'7 days':'24 hours'}`:'',HS,gain>=0?TINT.green:TINT.red);
   const put=(c,px,py)=>x.drawImage(c,px,py,parseFloat(c.style.width),parseFloat(c.style.height));
   p.lkBtn.setAttribute('aria-pressed',p.linked);
   p.lkBtn.title=p.lkBtn.ariaLabel=p.linked?'Linked: total followers. Click to unlink and see followers gained per hour/day':'Unlinked: followers gained per '+(p.range==='7d'?'day':'hour')+'. Click to link and see total followers';
-  if(pts.length<2){const m=textImg('big','Not enough data yet - check back in an hour',Math.max(14,H.small*.8),TINT.dim);
+  if(pts.length<2){const m=textImg('big','Not enough data yet - check back in an hour',Math.max(14,HS*.8),TINT.dim);
     put(m,(W-parseFloat(m.style.width))/2,Hh/2-10);return}
-  const lh=Math.max(13,Math.round(H.small*.62));
+  const lh=Math.max(13,Math.round(HS*.62));
   if(!p.linked)return drawBars(p,pts,x,W,Hh,lh,put);
   const yl=pts.map(q=>q[1]),lo=Math.min(...yl),hi=Math.max(...yl),pad=Math.max(1,(hi-lo)*.12);
   const y0=lo-pad,y1=hi+pad,L=Math.max(70,lh*5.2),R=10,T=10,B=lh+14;
@@ -432,8 +444,9 @@ function gainBuckets(pts,range){
   return out;
 }
 function drawBars(p,pts,x,W,Hh,lh,put){
+  const HS=H.small*(p.ts||1);
   const bk=gainBuckets(pts,p.range);
-  if(!bk.length){const m=textImg('big','Not enough data yet - check back in an hour',Math.max(14,H.small*.8),TINT.dim);
+  if(!bk.length){const m=textImg('big','Not enough data yet - check back in an hour',Math.max(14,HS*.8),TINT.dim);
     put(m,(W-parseFloat(m.style.width))/2,Hh/2-10);return}
   const vals=bk.map(b=>b[1]),lo=Math.min(0,...vals),hi=Math.max(1,...vals),pad=(hi-lo)*.12;
   const y0=lo<0?lo-pad:0,y1=hi+pad,L=Math.max(70,lh*5.2),R=10,T=10,B=lh+14;
@@ -497,7 +510,7 @@ async function load(){
     const [d,h]=await Promise.all([getJSON('data.json'),getJSON('history.json').catch(()=>null)]);
     const changed=!data||d.updated!==data.updated;
     data=d;hist=h;failed=false;
-    if(changed){apply();render();for(const p of P.values())drawGraph(p)}
+    if(changed){apply();buildTotal();render();for(const p of P.values())drawGraph(p);drawGraph(TOTAL)}
     if(!revealed){revealed=true;list.classList.remove('loading');$('loader').hidden=true;render()}
   }catch(e){failed=true}
   status();
@@ -583,26 +596,27 @@ function drawReq(){
 
 
 /* ---------- Top growing box: the 5 biggest gains over the last 24 h, from history.json ---------- */
-const grow=$('grow'),growL=$('growL');const growSlots=[];let growRetry=0;
+const grow=$('grow'),growL=$('growL'),sideCol=$('side');const growSlots=[];let growRetry=0;
 function growLayout(){
   const vw=innerWidth,centered=(vw-Math.min(1180,vw-150))/2,GW=330;
   const side=centered<300&&vw>=1200;
   if(document.body.classList.contains('growside')!==side){document.body.style.setProperty('--gw',GW+'px');document.body.classList.toggle('growside',side)}
-  grow.hidden=!revealed||(centered<300&&!side);if(grow.hidden)return null;
+  sideCol.hidden=!revealed||(centered<300&&!side);if(sideCol.hidden)return null;
   const fr=frame.getBoundingClientRect(),space=fr.left;
   const w=side?GW-40:Math.min(380,space-48);
-  grow.style.width=w+'px';grow.style.left=Math.max(12,(space-w)/2)+'px';
-  grow.style.top=(fr.top+fr.height/2)+'px';grow.style.transform='translateY(-50%)';
+  sideCol.style.width=w+'px';sideCol.style.left=Math.max(12,(space-w)/2)+'px';
+  placeSide();
   return w;
 }
 function renderGrow(){
   const w=growLayout();if(w==null)return;
+  renderStats(w,w/340);
   const k=w/340,hT=Math.round(38*k),hName=Math.round(28*k),hNum=Math.round(25*k),hRank=Math.round(28*k),cube=Math.round(54*k);
   grow.style.setProperty('--gr',Math.round(28*k)+'px');grow.style.setProperty('--gc',cube+'px');
   drawText($('growT'),'gold','Top Growing',hT);
   drawText($('growS'),'big','Last 24 hours',Math.round(19*k),TINT.dim);
   const top=[...P.values()].filter(p=>p.f!=null&&p.day>0).sort((a,b)=>b.day-a.day).slice(0,5);
-  if(!top.length){growL.innerHTML='<li class="none"></li>';const c=canvas();drawText(c,'big','No gains yet',hNum,TINT.dim);growL.firstChild.append(c);growSlots.length=0;return}
+  if(!top.length){growL.innerHTML='<li class="none"></li>';const c=canvas();drawText(c,'big','No gains yet',hNum,TINT.dim);growL.firstChild.append(c);growSlots.length=0;placeSide();return}
   if(growL.querySelector('.none'))growL.innerHTML='';
   top.forEach((p,i)=>{
     let g=growSlots[i];
@@ -623,7 +637,37 @@ function renderGrow(){
       if(g.iconKey==null&&!growRetry)growRetry=setTimeout(()=>{growRetry=0;renderGrow()},1500);}
   });
   while(growSlots.length>top.length){growSlots.pop().li.remove()}
+  placeSide();
 }
+// keep the side column centred on the board, below the back arrow
+function placeSide(){
+  if(sideCol.hidden)return;
+  const fr=frame.getBoundingClientRect(),h=sideCol.offsetHeight;
+  sideCol.style.top=Math.max(96,Math.min(innerHeight-h-12,fr.top+fr.height/2-h/2))+'px';
+}
+// ---- totals box: players tracked, total followers (with the same graph dropdown as a player) ----
+const TOTAL={key:'__total',range:'24h',linked:true,ts:.5,el:$('stats'),btn:$('stDrop')};
+TOTAL.btn.addEventListener('click',()=>{toggleGraph(TOTAL);placeSide()});
+// total followers per hourly slot, built from each player's change between snapshots,
+// so adding new players to the list doesn't show up as a fake jump
+function buildTotal(){
+  if(!hist)return;
+  const n=hist.slots.length,rows=Object.entries(hist.f).filter(([k])=>k!=='__total'&&P.has(k)).map(([,r])=>r);
+  const T=new Array(n).fill(null);let cur=0;for(const p of P.values())if(p.f!=null)cur+=p.f;
+  T[n-1]=cur;
+  for(let i=n-1;i>0;i--){let d=0;for(const r of rows){const a=r[i-1],b=r[i];if(a!=null&&b!=null)d+=b-a}T[i-1]=T[i]-d}
+  hist.f.__total=T;
+}
+function renderStats(w,k){
+  let n=0,tot=0;for(const p of P.values())if(p.f!=null){n++;tot+=p.f}
+  const hL=Math.round(20*k),hV=Math.round(32*k);
+  drawText($('stL1'),'big','Players Tracked',hL,TINT.dim);drawText($('stV1'),'gold',fmt(n),hV);
+  drawText($('stL2'),'big','Total Followers',hL,TINT.dim);drawText($('stV2'),'gold',fmt(tot),hV);
+  const dg=hist&&hist.f.__total?dayGain('__total',tot):0;
+  drawText($('stDay'),'big',dg?`+${fmt(dg)} today`:'',Math.round(20*k),TINT.green);
+  const vw=$('stV2').parentElement.clientWidth;if(parseFloat($('stV2').style.width)>vw)drawText($('stV2'),'gold',fmt(tot),Math.floor(hV*vw/parseFloat($('stV2').style.width)));
+}
+
 // clicking a name in the box scrolls the board to that player
 function jumpTo(p){
   if(query||!bar.hidden){q.value='';query='';bar.hidden=true}
