@@ -169,10 +169,11 @@ body.growside .find{right:38px}
 .list.loading>*{display:none!important}
 .loader{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*30),12px);pointer-events:none}
 .loader .bar{width:min(60%,420px);height:max(calc(var(--u)*26),12px);border:3px solid #000;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
-.tabload{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*24),10px);background:rgba(60,30,10,.55);pointer-events:none}
+.tabload{position:absolute;top:0;bottom:0;left:calc(var(--u)*88);right:calc(var(--u)*88);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*24),10px);background:rgba(60,30,10,.6);pointer-events:none}
 .tabload .bar{width:min(60%,420px);height:max(calc(var(--u)*26),12px);border:3px solid #000;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
 .tabload .bar i{display:block;height:100%;width:0;background:linear-gradient(rgb(180,255,90),rgb(90,200,30));transition:width .12s}
 .list.switching{visibility:hidden}
+.list.topview .row.beyond{display:none}
 .loader .bar i{display:block;height:100%;width:0;background:linear-gradient(rgb(180,255,90),rgb(90,200,30));transition:width .3s}
 </style>
 
@@ -528,7 +529,8 @@ function render(){
   let shown=0;
   for(const p of order){
     list.insertBefore(p.el,empty);
-    const inView=view==='global'||(p.f!=null&&p.rank<=100);
+    const beyond=!(p.f!=null&&p.rank<=100);if(p.el.classList.contains('beyond')!==beyond)p.el.classList.toggle('beyond',beyond);
+    const inView=view==='global'||!beyond;
     const vis=inView&&(!query||p.name.toLowerCase().includes(query));p.el.hidden=!vis;if(vis)shown++;
     paintRow(p);
   }
@@ -573,7 +575,7 @@ function filter(){
   empty.hidden=shown>0||!revealed;if(!shown)drawText(emptyC,'big','No players found',H.num);
 }
 // alternate row colours over the rows that are showing (a CSS :nth-child(of) rule did this, but it was slow)
-function zebra(){let i=0;for(const el of list.children){if(el.hidden||!el.classList.contains('row'))continue;const a=(i++&1)===1;if(el.classList.contains('alt')!==a)el.classList.toggle('alt',a)}}
+function zebra(){let i=0;const top=list.classList.contains('topview');for(const el of list.children){if(el.hidden||!el.classList.contains('row')||(top&&el.classList.contains('beyond')))continue;const a=(i++&1)===1;if(el.classList.contains('alt')!==a)el.classList.toggle('alt',a)}}
 q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();list.scrollTop=0;if(!qf)qf=requestAnimationFrame(filter)});
 $('findBtn').addEventListener('click',()=>{bar.hidden=!bar.hidden;if(!bar.hidden){list.scrollTop=0;q.focus()}else{q.value='';query='';filter()}});
 $('infoBtn').addEventListener('click',()=>{$('pop').hidden=false;$('okBtn').focus()});
@@ -685,38 +687,31 @@ async function jumpTo(p){
 /* ---------- Top 100 / Global tabs ---------- */
 let view=location.hash==='#global'?'global':'top';
 function setView(v){
-  view=v;
+  view=v;list.classList.toggle('topview',v==='top'&&!revealed);
   $('tabTop').classList.toggle('off',v!=='top');$('tabGlobal').classList.toggle('off',v!=='global');
   $('tabTop').setAttribute('aria-pressed',v==='top');$('tabGlobal').setAttribute('aria-pressed',v==='global');
   try{history.replaceState(null,'',v==='global'?'#global':location.pathname+location.search)}catch(e){}
   if(typeof render==='function'&&P.size&&revealed)switchView(v);
   else if(typeof render==='function'&&P.size)render();
 }
-// Switching tabs: the rows are already sorted, so just show/hide them - a few hundred per
-// frame behind a loading bar, so the page never freezes (re-sorting and redrawing every row
-// on a tab switch took seconds on slower phones and laptops).
+// Switching tabs: rows past #100 carry a "beyond" class, so the Top 100 tab just hides them with
+// one class on the list - no re-sorting or redrawing 700 rows (that froze slower devices for seconds).
+// A short loading bar covers the swap.
 let switchId=0,switchDone=Promise.resolve();
 function switchView(v){
   let done;switchDone=new Promise(r=>done=r);
   const id=++switchId,tl=$('tabLoad'),bar=$('tlBar');
   drawText($('tlT'),'gold',v==='global'?'Loading Global':'Loading Top 100',H.name);
-  bar.style.transition='none';bar.style.width='0%';bar.getBoundingClientRect();bar.style.transition='';
-  tl.hidden=false;list.classList.add('switching');list.scrollTop=0;
-  const rows=[...P.values()].sort((a,b)=>(b.f??-1)-(a.f??-1)||a.order-b.order);
-  let i=0,shown=0;const CHUNK=120,t0=performance.now();
-  const step=()=>{
-    if(id!==switchId)return;                          // another tab click took over
-    const end=Math.min(rows.length,i+CHUNK);
-    for(;i<end;i++){const p=rows[i];
-      const vis=(v==='global'||(p.f!=null&&p.rank<=100))&&(!query||(p.lc||(p.lc=p.name.toLowerCase())).includes(query));
-      if(p.el.hidden===vis)p.el.hidden=!vis;if(vis)shown++}
-    bar.style.width=Math.round(i/rows.length*100)+'%';
-    if(i<rows.length){requestAnimationFrame(step);return}
-    zebra();empty.hidden=shown>0;if(!shown)drawText(emptyC,'big','No players found',H.num);
-    // keep the bar up long enough to be seen, then reveal the list
-    setTimeout(()=>{if(id!==switchId)return;list.classList.remove('switching');tl.hidden=true;done()},Math.max(0,250-(performance.now()-t0)));
-  };
-  requestAnimationFrame(step);
+  bar.style.transition='none';bar.style.width='0%';tl.hidden=false;list.classList.add('switching');
+  requestAnimationFrame(()=>{
+    if(id!==switchId)return;
+    bar.style.transition='width .25s ease-out';bar.style.width='100%';
+    list.classList.toggle('topview',v==='top');list.scrollTop=0;
+    if(query)filter();else{                         // no search: only the class changes
+      empty.hidden=true;for(const p of P.values())if(p.el.hidden&&p.f!=null)p.el.hidden=false;}
+    zebra();
+    setTimeout(()=>{if(id!==switchId)return;list.classList.remove('switching');tl.hidden=true;done()},300);
+  });
 }
 $('tabTop').addEventListener('click',()=>setView('top'));
 $('tabGlobal').addEventListener('click',()=>setView('global'));
