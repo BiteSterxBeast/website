@@ -88,8 +88,8 @@ canvas.t{display:block;image-rendering:auto}
 </style>
 <style>
 /* ---- Top growing (last 24 h) box, beside the board on wide screens ---- */
-.side{position:fixed;z-index:4;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 108px);overflow-y:auto;scrollbar-width:none}
-.side::-webkit-scrollbar{display:none}
+.sidecol{position:fixed;z-index:4;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 108px);overflow-y:auto;scrollbar-width:none}
+.sidecol::-webkit-scrollbar{display:none}
 .stats{position:relative;padding:4px 2px 6px;border:32px solid transparent;border-image:var(--square) 90 fill / 32px stretch;display:flex;flex-direction:column;gap:8px}
 .stats .sr{display:flex;flex-direction:column;gap:3px}
 .stats .drop{right:-14px;top:-14px;width:40px}
@@ -115,7 +115,7 @@ body.growside .stage{padding-left:var(--gw);padding-right:150px}
 body.growside .frame{width:min(1180px,calc(100vw - var(--gw) - 160px))}
 body.growside .find{right:38px}
 </style>
-<div class="side" id="side" hidden><aside class="stats" id="stats" aria-label="Tracker totals"><div class="sr"><canvas class="t" id="stL1"></canvas><canvas class="t" id="stV1"></canvas></div><div class="sr"><canvas class="t" id="stL2"></canvas><canvas class="t" id="stV2"></canvas></div><canvas class="t" id="stDay"></canvas><button class="drop" id="stDrop" aria-expanded="false" aria-label="Show total followers graph"><i></i></button></aside><aside class="grow" id="grow" aria-label="Top growing players, last 24 hours"><div class="gt"><canvas class="t" id="growT"></canvas><canvas class="t" id="growS"></canvas></div><ol id="growL"></ol></aside></div>
+<div class="sidecol" id="side" hidden><aside class="stats" id="stats" aria-label="Tracker totals"><div class="sr"><canvas class="t" id="stL1"></canvas><canvas class="t" id="stV1"></canvas></div><div class="sr"><canvas class="t" id="stL2"></canvas><canvas class="t" id="stV2"></canvas></div><canvas class="t" id="stDay"></canvas><button class="drop" id="stDrop" aria-expanded="false" aria-label="Show total followers graph"><i></i></button></aside><aside class="grow" id="grow" aria-label="Top growing players, last 24 hours"><div class="gt"><canvas class="t" id="growT"></canvas><canvas class="t" id="growS"></canvas></div><ol id="growL"></ol></aside></div>
 <main class="stage">
   <div class="frame" id="frame">
     <div class="head"><button class="tab" id="tabTop" aria-label="Top 100" aria-pressed="true"></button><a class="req" href="https://forms.gle/qgJNP4Gpy4Yyy53y8" target="_blank" rel="noopener" aria-label="Request a player"><canvas id="reqC"></canvas></a><button class="tab globaltab off" id="tabGlobal" aria-label="Global" aria-pressed="false"></button></div>
