@@ -120,7 +120,7 @@ body.growside .find{right:38px}
   <div class="frame" id="frame">
     <div class="head"><button class="tab" id="tabTop" aria-label="Top 100" aria-pressed="true"></button><a class="req" href="https://forms.gle/qgJNP4Gpy4Yyy53y8" target="_blank" rel="noopener" aria-label="Request a player"><canvas id="reqC"></canvas></a><button class="tab globaltab off" id="tabGlobal" aria-label="Global" aria-pressed="false"></button></div>
     <div class="ftop"></div>
-    <div class="mid"><div class="side l"></div><div class="list loading" id="list"></div><div class="loader" id="loader"><canvas class="t" id="ldT"></canvas><div class="bar"><i id="ldBar"></i></div><canvas class="t" id="ldN"></canvas></div><div class="fade t"></div><div class="fade b"></div><div class="side r"></div></div>
+    <div class="mid"><div class="side l"></div><div class="list loading" id="list"></div><div class="tabload" id="tabLoad" hidden><canvas class="t" id="tlT"></canvas><div class="bar"><i id="tlBar"></i></div></div><div class="loader" id="loader"><canvas class="t" id="ldT"></canvas><div class="bar"><i id="ldBar"></i></div><canvas class="t" id="ldN"></canvas></div><div class="fade t"></div><div class="fade b"></div><div class="side r"></div></div>
     <div class="fbot"></div>
     <div class="status" id="status" role="status"></div>
   </div>
@@ -169,6 +169,10 @@ body.growside .find{right:38px}
 .list.loading>*{display:none!important}
 .loader{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*30),12px);pointer-events:none}
 .loader .bar{width:min(60%,420px);height:max(calc(var(--u)*26),12px);border:3px solid #000;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
+.tabload{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(calc(var(--u)*24),10px);background:rgba(60,30,10,.55);pointer-events:none}
+.tabload .bar{width:min(60%,420px);height:max(calc(var(--u)*26),12px);border:3px solid #000;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}
+.tabload .bar i{display:block;height:100%;width:0;background:linear-gradient(rgb(180,255,90),rgb(90,200,30));transition:width .12s}
+.list.switching{visibility:hidden}
 .loader .bar i{display:block;height:100%;width:0;background:linear-gradient(rgb(180,255,90),rgb(90,200,30));transition:width .3s}
 </style>
 
@@ -669,9 +673,11 @@ function renderStats(w,k){
 }
 
 // clicking a name in the box scrolls the board to that player
-function jumpTo(p){
-  if(query||!bar.hidden){q.value='';query='';bar.hidden=true}
-  if(view==='top'&&p.rank>100)setView('global');else render();
+async function jumpTo(p){
+  const hadSearch=query||!bar.hidden;
+  if(hadSearch){q.value='';query='';bar.hidden=true}
+  if(view==='top'&&p.rank>100){setView('global');await switchDone}
+  else if(hadSearch)filter();
   list.scrollTo({top:Math.max(0,p.el.offsetTop-list.clientHeight/3),behavior:reduce?'auto':'smooth'});
   p.el.classList.add('hot');setTimeout(()=>p.el.classList.remove('hot'),300);
 }
@@ -683,7 +689,34 @@ function setView(v){
   $('tabTop').classList.toggle('off',v!=='top');$('tabGlobal').classList.toggle('off',v!=='global');
   $('tabTop').setAttribute('aria-pressed',v==='top');$('tabGlobal').setAttribute('aria-pressed',v==='global');
   try{history.replaceState(null,'',v==='global'?'#global':location.pathname+location.search)}catch(e){}
-  if(typeof render==='function'&&P.size)render();
+  if(typeof render==='function'&&P.size&&revealed)switchView(v);
+  else if(typeof render==='function'&&P.size)render();
+}
+// Switching tabs: the rows are already sorted, so just show/hide them - a few hundred per
+// frame behind a loading bar, so the page never freezes (re-sorting and redrawing every row
+// on a tab switch took seconds on slower phones and laptops).
+let switchId=0,switchDone=Promise.resolve();
+function switchView(v){
+  let done;switchDone=new Promise(r=>done=r);
+  const id=++switchId,tl=$('tabLoad'),bar=$('tlBar');
+  drawText($('tlT'),'gold',v==='global'?'Loading Global':'Loading Top 100',H.name);
+  bar.style.transition='none';bar.style.width='0%';bar.getBoundingClientRect();bar.style.transition='';
+  tl.hidden=false;list.classList.add('switching');list.scrollTop=0;
+  const rows=[...P.values()].sort((a,b)=>(b.f??-1)-(a.f??-1)||a.order-b.order);
+  let i=0,shown=0;const CHUNK=120,t0=performance.now();
+  const step=()=>{
+    if(id!==switchId)return;                          // another tab click took over
+    const end=Math.min(rows.length,i+CHUNK);
+    for(;i<end;i++){const p=rows[i];
+      const vis=(v==='global'||(p.f!=null&&p.rank<=100))&&(!query||(p.lc||(p.lc=p.name.toLowerCase())).includes(query));
+      if(p.el.hidden===vis)p.el.hidden=!vis;if(vis)shown++}
+    bar.style.width=Math.round(i/rows.length*100)+'%';
+    if(i<rows.length){requestAnimationFrame(step);return}
+    zebra();empty.hidden=shown>0;if(!shown)drawText(emptyC,'big','No players found',H.num);
+    // keep the bar up long enough to be seen, then reveal the list
+    setTimeout(()=>{if(id!==switchId)return;list.classList.remove('switching');tl.hidden=true;done()},Math.max(0,250-(performance.now()-t0)));
+  };
+  requestAnimationFrame(step);
 }
 $('tabTop').addEventListener('click',()=>setView('top'));
 $('tabGlobal').addEventListener('click',()=>setView('global'));
