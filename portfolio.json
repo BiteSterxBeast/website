@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T15:00:00+00:00",
+  "updated": "2026-12-09T16:19:46+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,46 +8,46 @@
   "stats": {
     "clients": 4,
     "videos": 20,
-    "views": 35220241
+    "views": 35225564
   },
   "clients": [
     {
       "id": "UC3kTNhPTzAgL1okqfsyEMhg",
       "title": "BiteSterxBeast",
-      "handle": "@BiteSterxBeast",
+      "handle": "@bitesterxbeast",
       "subs": 1760000,
       "avatar": "https://yt3.ggpht.com/x0j_eUPI02JGr2cG6jo-IDOzmRnb0i3XO8C10o9rFSC9KMUmX-OmqB_tvaUp816FwQamu0tVFQ=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@BiteSterxBeast",
-      "portfolioViews": 4465013,
+      "url": "https://www.youtube.com/@bitesterxbeast",
+      "portfolioViews": 4465784,
       "portfolioVideos": 7
     },
     {
       "id": "UCjzP7FU6g3WXMRgWJPWp7aA",
       "title": "BiteSterxBeast Experiments",
-      "handle": "@BiteSterxBeastExperiments",
+      "handle": "@bitesterxbeastexperiments",
       "subs": 23500,
       "avatar": "https://yt3.ggpht.com/KGyo1Po0gakzWM0pz0cub9_t_PBzinLQpnA8QhFwXHYdwENdwydxlb6EDC9Wq9Pkty2vVMqERw=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@BiteSterxBeastExperiments",
-      "portfolioViews": 30734238,
+      "url": "https://www.youtube.com/@bitesterxbeastexperiments",
+      "portfolioViews": 30738790,
       "portfolioVideos": 6
     },
     {
       "id": "UCHUeagSDY0qgEA_7VjHRjJw",
       "title": "BitePlaysMC",
-      "handle": "@BitePlaysMC",
+      "handle": "@biteplaysmc",
       "subs": 605,
       "avatar": "https://yt3.ggpht.com/JNimMDNlQtoawMWUPHGvQgTt0bngcG94iEdmoRzU2F8o3Lgsfn3odeS0y5CtMtbhzkcQtY1J=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@BitePlaysMC",
+      "url": "https://www.youtube.com/@biteplaysmc",
       "portfolioViews": 18802,
       "portfolioVideos": 5
     },
     {
       "id": "UC3DITuZv7alqenJqEz95rUw",
       "title": "Pixel Royale 3D",
-      "handle": "",
+      "handle": "@pixelroyale3d",
       "subs": 235,
       "avatar": "https://yt3.ggpht.com/2-SlQmw7DILa5Ds9ce8xYIuO9e-1QANeb6f2_oSZS6-__0DgKDAZPQIIhT-LmJkjfTyeag9xaA=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/channel/UC3DITuZv7alqenJqEz95rUw",
+      "url": "https://www.youtube.com/@pixelroyale3d",
       "portfolioViews": 2188,
       "portfolioVideos": 2
     }
@@ -62,7 +62,7 @@
           "title": "Press Start: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1527430,
+          "views": 1527680,
           "published": "2025-06-17T13:01:14Z",
           "type": "long"
         },
@@ -72,7 +72,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1291822,
+          "views": 1292147,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -102,7 +102,7 @@
           "title": "Fingerdash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 310283,
+          "views": 310479,
           "published": "2026-09-04T14:00:27Z",
           "type": "long"
         }
@@ -172,7 +172,7 @@
           "title": "Making Triple Spikes IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 19527761,
+          "views": 19527769,
           "published": "2025-12-07T21:30:36Z",
           "type": "short"
         },
@@ -192,7 +192,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 284457,
+          "views": 289001,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         }
@@ -281,6 +281,6 @@
   ],
   "embedPicks": [],
   "_cache": {
-    "embed_sig": null
+    "embed_sig": "d38ba5e71d4cba9873cd11ef2afa256fcb7c13da"
   }
 }
