@@ -1,0 +1,286 @@
+{
+  "updated": "2026-12-09T15:00:00+00:00",
+  "profile": {
+    "name": "Bite",
+    "role": "Video Editor",
+    "avatar": "https://yt3.ggpht.com/KGyo1Po0gakzWM0pz0cub9_t_PBzinLQpnA8QhFwXHYdwENdwydxlb6EDC9Wq9Pkty2vVMqERw=s800-c-k-c0x00ffffff-no-rj"
+  },
+  "stats": {
+    "clients": 4,
+    "videos": 20,
+    "views": 35220241
+  },
+  "clients": [
+    {
+      "id": "UC3kTNhPTzAgL1okqfsyEMhg",
+      "title": "BiteSterxBeast",
+      "handle": "@BiteSterxBeast",
+      "subs": 1760000,
+      "avatar": "https://yt3.ggpht.com/x0j_eUPI02JGr2cG6jo-IDOzmRnb0i3XO8C10o9rFSC9KMUmX-OmqB_tvaUp816FwQamu0tVFQ=s800-c-k-c0x00ffffff-no-rj",
+      "url": "https://www.youtube.com/@BiteSterxBeast",
+      "portfolioViews": 4465013,
+      "portfolioVideos": 7
+    },
+    {
+      "id": "UCjzP7FU6g3WXMRgWJPWp7aA",
+      "title": "BiteSterxBeast Experiments",
+      "handle": "@BiteSterxBeastExperiments",
+      "subs": 23500,
+      "avatar": "https://yt3.ggpht.com/KGyo1Po0gakzWM0pz0cub9_t_PBzinLQpnA8QhFwXHYdwENdwydxlb6EDC9Wq9Pkty2vVMqERw=s800-c-k-c0x00ffffff-no-rj",
+      "url": "https://www.youtube.com/@BiteSterxBeastExperiments",
+      "portfolioViews": 30734238,
+      "portfolioVideos": 6
+    },
+    {
+      "id": "UCHUeagSDY0qgEA_7VjHRjJw",
+      "title": "BitePlaysMC",
+      "handle": "@BitePlaysMC",
+      "subs": 605,
+      "avatar": "https://yt3.ggpht.com/JNimMDNlQtoawMWUPHGvQgTt0bngcG94iEdmoRzU2F8o3Lgsfn3odeS0y5CtMtbhzkcQtY1J=s800-c-k-c0x00ffffff-no-rj",
+      "url": "https://www.youtube.com/@BitePlaysMC",
+      "portfolioViews": 18802,
+      "portfolioVideos": 5
+    },
+    {
+      "id": "UC3DITuZv7alqenJqEz95rUw",
+      "title": "Pixel Royale 3D",
+      "handle": "",
+      "subs": 235,
+      "avatar": "https://yt3.ggpht.com/2-SlQmw7DILa5Ds9ce8xYIuO9e-1QANeb6f2_oSZS6-__0DgKDAZPQIIhT-LmJkjfTyeag9xaA=s800-c-k-c0x00ffffff-no-rj",
+      "url": "https://www.youtube.com/channel/UC3DITuZv7alqenJqEz95rUw",
+      "portfolioViews": 2188,
+      "portfolioVideos": 2
+    }
+  ],
+  "sections": [
+    {
+      "name": "Showcases",
+      "videos": [
+        {
+          "id": "fuOJbPrkJKM",
+          "rank": 1,
+          "title": "Press Start: Normal vs Full Version",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 1527430,
+          "published": "2025-06-17T13:01:14Z",
+          "type": "long"
+        },
+        {
+          "id": "XefqIr6W28Y",
+          "rank": 2,
+          "title": "Dash: Normal vs Full Version",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 1291822,
+          "published": "2026-01-30T15:01:06Z",
+          "type": "long"
+        },
+        {
+          "id": "GSQmbBjVCTs",
+          "rank": 3,
+          "title": "Nock Em: Normal vs Full Version",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 972363,
+          "published": "2025-06-26T14:00:26Z",
+          "type": "long"
+        },
+        {
+          "id": "XUEEjGQRA6o",
+          "rank": 4,
+          "title": "Blast Processing: Normal vs Full Version",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 162022,
+          "published": "2026-10-02T14:00:38Z",
+          "type": "long"
+        },
+        {
+          "id": "mzco5kH41KQ",
+          "rank": 5,
+          "title": "Fingerdash: Normal vs Full Version",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 310283,
+          "published": "2026-09-04T14:00:27Z",
+          "type": "long"
+        }
+      ]
+    },
+    {
+      "name": "Challenges",
+      "videos": [
+        {
+          "id": "q1wFkBNe8Ec",
+          "rank": 1,
+          "title": "I Made My Icon 10x Bigger...",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 5292,
+          "published": "2025-12-30T17:00:06Z",
+          "type": "long"
+        },
+        {
+          "id": "E3xlhg-PKtU",
+          "rank": 2,
+          "title": "Playing Geometry Dash Rip-Offs In Roblox",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 193795,
+          "published": "2023-09-05T16:00:09Z",
+          "type": "long"
+        },
+        {
+          "id": "aKCwBOsImxM",
+          "rank": 3,
+          "title": "5 GD Shorts Creators Play Real Challenges",
+          "channel": "BiteSterxBeast",
+          "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
+          "views": 7298,
+          "published": "2023-10-15T17:00:16Z",
+          "type": "long"
+        }
+      ]
+    },
+    {
+      "name": "Shorts",
+      "videos": [
+        {
+          "id": "Xg-fG_wTEb0",
+          "rank": 1,
+          "title": "Is Geometry Dash Possible Blind?",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 25613,
+          "published": "2026-04-23T14:00:53Z",
+          "type": "short"
+        },
+        {
+          "id": "CwjJx7smk3c",
+          "rank": 2,
+          "title": "I Am Officially The Unluckiest GD Player.",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 36864,
+          "published": "2026-06-03T20:25:28Z",
+          "type": "short"
+        },
+        {
+          "id": "0oHAPy779ms",
+          "rank": 3,
+          "title": "Making Triple Spikes IMPOSSIBLE",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 19527761,
+          "published": "2025-12-07T21:30:36Z",
+          "type": "short"
+        },
+        {
+          "id": "LwhZHzgDBck",
+          "rank": 4,
+          "title": "Making Spider Gameplay IMPOSSIBLE",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 10854251,
+          "published": "2025-12-11T12:34:07Z",
+          "type": "short"
+        },
+        {
+          "id": "Vu5w9Gc3cKY",
+          "rank": 5,
+          "title": "Making Retray IMPOSSIBLE",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 284457,
+          "published": "2026-12-03T01:53:25Z",
+          "type": "short"
+        }
+      ]
+    },
+    {
+      "name": "Minecraft",
+      "videos": [
+        {
+          "id": "8rtyqFft1Pk",
+          "rank": 1,
+          "title": "Minecraft, But Flowers Are OP",
+          "channel": "BitePlaysMC",
+          "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
+          "views": 5005,
+          "published": "2025-08-15T22:20:00Z",
+          "type": "long"
+        },
+        {
+          "id": "RE1X46UVtCM",
+          "rank": 2,
+          "title": "Minecraft, But Mining Multiplies Drops",
+          "channel": "BitePlaysMC",
+          "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
+          "views": 2681,
+          "published": "2026-11-04T19:01:12Z",
+          "type": "long"
+        },
+        {
+          "id": "lK-3l0Q9lsE",
+          "rank": 3,
+          "title": "We Crafted Swords With EVERYTHING In Minecraft!",
+          "channel": "BitePlaysMC",
+          "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
+          "views": 6548,
+          "published": "2025-09-03T10:46:46Z",
+          "type": "long"
+        },
+        {
+          "id": "vo59HFv0KmQ",
+          "rank": 4,
+          "title": "Minecraft, But Mobs Drops OP Loot",
+          "channel": "BitePlaysMC",
+          "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
+          "views": 2547,
+          "published": "2025-11-01T22:01:35Z",
+          "type": "long"
+        },
+        {
+          "id": "heNTDh4XOag",
+          "rank": 5,
+          "title": "Minecraft, But Blocks Are Random",
+          "channel": "BitePlaysMC",
+          "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
+          "views": 2021,
+          "published": "2025-08-19T19:05:24Z",
+          "type": "long"
+        }
+      ]
+    },
+    {
+      "name": "Etc",
+      "videos": [
+        {
+          "id": "_EU_RcTIOf0",
+          "rank": 1,
+          "title": "Pixel Royale 3D: Reforged | Official Trailer",
+          "channel": "Pixel Royale 3D",
+          "channelId": "UC3DITuZv7alqenJqEz95rUw",
+          "views": 1671,
+          "published": "2026-08-21T20:00:05Z",
+          "type": "long"
+        },
+        {
+          "id": "Wh0S1Melows",
+          "rank": 2,
+          "title": "How to Link your Pixel Royale 3D Account with any Provider | Official Tutorial",
+          "channel": "Pixel Royale 3D",
+          "channelId": "UC3DITuZv7alqenJqEz95rUw",
+          "views": 517,
+          "published": "2026-10-09T07:50:12Z",
+          "type": "long"
+        }
+      ]
+    }
+  ],
+  "embedPicks": [],
+  "_cache": {
+    "embed_sig": null
+  }
+}
