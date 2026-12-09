@@ -5,10 +5,10 @@
 # Settings for the link-preview image (the embed Discord/Twitter shows):
 name: Bite
 role: Video Editor
-avatar: @BiteSterxBeastExperiments
+avatar: @BiteSterxBeast
 # Optional: pick the 6 thumbnails on the preview image yourself (video links, comma separated).
 # Leave it out and it uses each section's #1 pick, then your most-viewed videos.
-# embed: https://www.youtube.com/watch?v=..., https://www.youtube.com/watch?v=...
+embed: https://www.youtube.com/watch?v=q1wFkBNe8Ec, https://www.youtube.com/watch?v=aKCwBOsImxM, https://www.youtube.com/watch?v=8rtyqFft1Pk, https://www.youtube.com/watch?v=RE1X46UVtCM, https://www.youtube.com/watch?v=vo59HFv0KmQ, https://www.youtube.com/watch?v=_EU_RcTIOf0
 
 ## Showcases
 https://www.youtube.com/watch?v=fuOJbPrkJKM
@@ -21,6 +21,8 @@ https://www.youtube.com/watch?v=mzco5kH41KQ
 https://www.youtube.com/watch?v=q1wFkBNe8Ec
 https://www.youtube.com/watch?v=E3xlhg-PKtU
 https://www.youtube.com/watch?v=aKCwBOsImxM
+https://www.youtube.com/watch?v=i6ffFnVcrWw
+https://www.youtube.com/watch?v=aPv5Nlkubd0
 
 ## Shorts
 https://youtube.com/shorts/Xg-fG_wTEb0
