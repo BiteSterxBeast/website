@@ -66,7 +66,7 @@ def read_portfolio():
             current = {"name": line.lstrip("#").strip(), "videos": []}
             sections.append(current)
             continue
-        m = re.match(r"^(name|role|avatar|embed)\s*:\s*(.*)$", line, re.I)
+        m = re.match(r"^(name|role|avatar|embed|hide)\s*:\s*(.*)$", line, re.I)
         if m and current is None:
             settings[m.group(1).lower()] = m.group(2).strip()
             continue
@@ -187,7 +187,23 @@ def build():
             if c:
                 c["portfolioViews"] = c.get("portfolioViews", 0) + v["views"]
                 c["portfolioVideos"] = c.get("portfolioVideos", 0) + 1
-    clients = sorted(chans.values(), key=lambda c: (c["subs"] or 0), reverse=True)
+    # "hide:" leaves channels (like your own) off the client list; their videos still show
+    hidden = [h.strip().lower() for h in settings.get("hide", "").split(",") if h.strip()]
+
+    def is_hidden(c):
+        for h in hidden:
+            m = re.search(r"(UC[\w-]{22})", h)
+            if m and m.group(1).lower() == c["id"].lower():
+                return True
+            m = re.search(r"(@[\w.-]+)", h)
+            if m and m.group(1) == (c["handle"] or "").lower():
+                return True
+            if h == c["title"].lower():
+                return True
+        return False
+
+    all_clients = sorted(chans.values(), key=lambda c: (c["subs"] or 0), reverse=True)
+    clients = [c for c in all_clients if not is_hidden(c)]
 
     avatar = ""
     if settings.get("avatar"):
@@ -200,8 +216,8 @@ def build():
                 avatar = c["avatar"] if c else ""
             except Exception as e:
                 print(f"WARNING: avatar lookup failed: {e}", file=sys.stderr)
-    if not avatar and clients:
-        avatar = clients[0]["avatar"]
+    if not avatar and all_clients:
+        avatar = all_clients[0]["avatar"]
 
     embed_ids = []
     if settings.get("embed"):
@@ -221,10 +237,15 @@ def build():
 
 # ---------- number formatting (same rules as the page) ----------
 
+def _trim(txt):
+    # 1.50 -> 1.5, 2.00 -> 2, but 500 stays 500
+    return txt.rstrip("0").rstrip(".") if "." in txt else txt
+
+
 def fmt_views(n):
     for size, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
         if n >= size:
-            return f"{n / size:.2f}".rstrip("0").rstrip(".") + suf
+            return _trim(f"{n / size:.2f}") + suf
     return str(n)
 
 
@@ -235,7 +256,7 @@ def fmt_subs(n):
         if n >= size:
             v = n / size
             dec = 2 if v < 10 else 1 if v < 100 else 0
-            return f"{v:.{dec}f}".rstrip("0").rstrip(".") + suf
+            return _trim(f"{v:.{dec}f}") + suf
     return str(n)
 
 
