@@ -476,6 +476,20 @@ def make_embed(data, cache):
         return cache.get("embed_sig")
 
 
+def stamp_page(sig):
+    """Puts the image's version on the page's preview links (embed.png?v=...).
+    Discord and others save a copy of a preview picture by its link, so a new
+    link makes them download the new picture instead of showing the old one."""
+    page = PAGE_DIR / "index.html"
+    if not sig or not page.exists():
+        return
+    html = page.read_text(encoding="utf-8")
+    new = re.sub(r"(/portfolio/embed\.png)(\?v=\w+)?", rf"\g<1>?v={sig[:8]}", html)
+    if new != html:
+        page.write_text(new, encoding="utf-8")
+        print("Updated the preview link on the page.")
+
+
 def main():
     if not API_KEY:
         sys.exit("ERROR: the YOUTUBE_API_KEY secret is missing. "
@@ -493,6 +507,7 @@ def main():
         sys.exit(f"ERROR: {e}")
 
     data["_cache"] = {"embed_sig": make_embed(data, existing.get("_cache", {}))}
+    stamp_page(data["_cache"]["embed_sig"])
 
     def comparable(x):
         return {k: x.get(k) for k in ("profile", "stats", "clients", "sections", "embedPicks", "_cache")}
