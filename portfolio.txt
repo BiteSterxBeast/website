@@ -6,6 +6,9 @@
 name: Bite
 role: Video Editor
 avatar: @BiteSterxBeast
+# Optional: channels to leave off "Some of my previous clients..." (like your own channels).
+# Their videos still show on the page. Use @handles, comma separated.
+hide: @BiteSterxBeast, @BiteSterxBeastExperiments, @BitePlaysMC
 # Optional: pick the 6 thumbnails on the preview image yourself (video links, comma separated).
 # Leave it out and it uses each section's #1 pick, then your most-viewed videos.
 embed: https://www.youtube.com/watch?v=q1wFkBNe8Ec, https://www.youtube.com/watch?v=aKCwBOsImxM, https://www.youtube.com/watch?v=8rtyqFft1Pk, https://www.youtube.com/watch?v=RE1X46UVtCM, https://www.youtube.com/watch?v=vo59HFv0KmQ, https://www.youtube.com/watch?v=_EU_RcTIOf0
