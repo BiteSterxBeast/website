@@ -66,6 +66,16 @@ def read_portfolio():
             current = {"name": line.lstrip("#").strip(), "videos": []}
             sections.append(current)
             continue
+        m = re.match(r"^review\s*:\s*(.*)$", line, re.I)
+        if m and current is None:
+            # review: @handle | who said it | their message | screenshot file
+            parts = [x.strip() for x in m.group(1).split("|")]
+            if len(parts) >= 3:
+                settings.setdefault("reviews", []).append({
+                    "channel": parts[0], "from": parts[1], "text": parts[2],
+                    "proof": parts[3] if len(parts) > 3 else "",
+                })
+            continue
         m = re.match(r"^(name|role|avatar|embed|hide)\s*:\s*(.*)$", line, re.I)
         if m and current is None:
             settings[m.group(1).lower()] = m.group(2).strip()
@@ -190,17 +200,30 @@ def build():
     # "hide:" leaves channels (like your own) off the client list; their videos still show
     hidden = [h.strip().lower() for h in settings.get("hide", "").split(",") if h.strip()]
 
+    def matches(c, h):
+        """Does h (an @handle, channel link/ID or channel name) mean channel c?"""
+        h = h.strip().lower()
+        m = re.search(r"(uc[\w-]{22})", h)
+        if m and m.group(1) == c["id"].lower():
+            return True
+        m = re.search(r"(@[\w.-]+)", h)
+        if m and m.group(1) == (c["handle"] or "").lower():
+            return True
+        return h == c["title"].lower()
+
     def is_hidden(c):
-        for h in hidden:
-            m = re.search(r"(UC[\w-]{22})", h)
-            if m and m.group(1).lower() == c["id"].lower():
-                return True
-            m = re.search(r"(@[\w.-]+)", h)
-            if m and m.group(1) == (c["handle"] or "").lower():
-                return True
-            if h == c["title"].lower():
-                return True
-        return False
+        return any(matches(c, h) for h in hidden)
+
+    # "review:" lines: a client's message about your editing, shown when you hover their picture
+    for r in settings.get("reviews", []):
+        found = [c for c in chans.values() if matches(c, r["channel"])]
+        if not found:
+            print(f"WARNING: review for {r['channel']} has no matching client, skipping", file=sys.stderr)
+            continue
+        proof = r["proof"]
+        if proof and not proof.startswith(("http://", "https://", "/")):
+            proof = "/portfolio/reviews/" + proof
+        found[0]["review"] = {"from": r["from"], "text": r["text"], "proof": proof}
 
     all_clients = sorted(chans.values(), key=lambda c: (c["subs"] or 0), reverse=True)
     clients = [c for c in all_clients if not is_hidden(c)]
