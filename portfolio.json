@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T22:09:03+00:00",
+  "updated": "2026-12-09T22:10:03+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,7 +8,7 @@
   "stats": {
     "clients": 2,
     "videos": 24,
-    "views": 35511322
+    "views": 35511585
   },
   "clients": [
     {
@@ -29,7 +29,12 @@
       "avatar": "https://yt3.ggpht.com/2-SlQmw7DILa5Ds9ce8xYIuO9e-1QANeb6f2_oSZS6-__0DgKDAZPQIIhT-LmJkjfTyeag9xaA=s800-c-k-c0x00ffffff-no-rj",
       "url": "https://www.youtube.com/@pixelroyale3d",
       "portfolioViews": 2190,
-      "portfolioVideos": 2
+      "portfolioVideos": 2,
+      "review": {
+        "from": "Squidy",
+        "text": "Bite absolutely crushed the Pixel Royale 3D Trailer! He responded faster than anyone we've ever worked with before, and went above and beyond! We'd definitely work with him again!",
+        "proof": "/portfolio/reviews/pixel-royale-3d.jpg"
+      }
     }
   ],
   "sections": [
@@ -97,7 +102,7 @@
           "title": "I Made My Icon 10x Bigger...",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 5296,
+          "views": 5298,
           "published": "2025-12-30T17:00:06Z",
           "type": "long"
         },
@@ -182,7 +187,7 @@
           "title": "Making Spider Gameplay IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 10854278,
+          "views": 10854279,
           "published": "2025-12-11T12:34:07Z",
           "type": "short"
         },
@@ -192,7 +197,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 308161,
+          "views": 308418,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         },
@@ -202,7 +207,7 @@
           "title": "Can You Play Geometry Dash on a Wii? 🤔",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 21546,
+          "views": 21548,
           "published": "2026-07-31T18:14:21Z",
           "type": "short"
         },
@@ -237,7 +242,7 @@
           "title": "Minecraft, But Mining Multiplies Drops",
           "channel": "BitePlaysMC",
           "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
-          "views": 2681,
+          "views": 2682,
           "published": "2026-11-04T19:01:12Z",
           "type": "long"
         },
