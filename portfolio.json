@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T20:01:41+00:00",
+  "updated": "2026-12-09T20:16:06+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,7 +8,7 @@
   "stats": {
     "clients": 2,
     "videos": 22,
-    "views": 35478389
+    "views": 35479965
   },
   "clients": [
     {
@@ -42,7 +42,7 @@
           "title": "Press Start: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1528033,
+          "views": 1528069,
           "published": "2025-06-17T13:01:14Z",
           "type": "long"
         },
@@ -52,7 +52,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1292885,
+          "views": 1292940,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -62,7 +62,7 @@
           "title": "Nock Em: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 972587,
+          "views": 972599,
           "published": "2025-06-26T14:00:26Z",
           "type": "long"
         },
@@ -72,7 +72,7 @@
           "title": "Blast Processing: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 162475,
+          "views": 162507,
           "published": "2026-10-02T14:00:38Z",
           "type": "long"
         },
@@ -82,7 +82,7 @@
           "title": "Fingerdash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 311018,
+          "views": 311064,
           "published": "2026-09-04T14:00:27Z",
           "type": "long"
         }
@@ -152,7 +152,7 @@
           "title": "Is Geometry Dash Possible Blind?",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 25614,
+          "views": 25613,
           "published": "2026-04-23T14:00:53Z",
           "type": "short"
         },
@@ -162,7 +162,7 @@
           "title": "I Am Officially The Unluckiest GD Player.",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 36865,
+          "views": 36864,
           "published": "2026-06-03T20:25:28Z",
           "type": "short"
         },
@@ -182,7 +182,7 @@
           "title": "Making Spider Gameplay IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 10854265,
+          "views": 10854262,
           "published": "2025-12-11T12:34:07Z",
           "type": "short"
         },
@@ -192,7 +192,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 301503,
+          "views": 302904,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         }
@@ -217,7 +217,7 @@
           "title": "Minecraft, But Mining Multiplies Drops",
           "channel": "BitePlaysMC",
           "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
-          "views": 2682,
+          "views": 2681,
           "published": "2026-11-04T19:01:12Z",
           "type": "long"
         },
