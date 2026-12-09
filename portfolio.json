@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-09T20:00:23+00:00",
+  "updated": "2026-12-09T20:00:45+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
     "avatar": "https://yt3.ggpht.com/x0j_eUPI02JGr2cG6jo-IDOzmRnb0i3XO8C10o9rFSC9KMUmX-OmqB_tvaUp816FwQamu0tVFQ=s800-c-k-c0x00ffffff-no-rj"
   },
   "stats": {
-    "clients": 5,
+    "clients": 2,
     "videos": 22,
-    "views": 35478365
+    "views": 35478389
   },
   "clients": [
     {
@@ -20,36 +20,6 @@
       "url": "https://www.youtube.com/@itzbrangd",
       "portfolioViews": 237989,
       "portfolioVideos": 2
-    },
-    {
-      "id": "UC3kTNhPTzAgL1okqfsyEMhg",
-      "title": "BiteSterxBeast",
-      "handle": "@bitesterxbeast",
-      "subs": 1760000,
-      "avatar": "https://yt3.ggpht.com/x0j_eUPI02JGr2cG6jo-IDOzmRnb0i3XO8C10o9rFSC9KMUmX-OmqB_tvaUp816FwQamu0tVFQ=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@bitesterxbeast",
-      "portfolioViews": 4468070,
-      "portfolioVideos": 7
-    },
-    {
-      "id": "UCjzP7FU6g3WXMRgWJPWp7aA",
-      "title": "BiteSterxBeast Experiments",
-      "handle": "@bitesterxbeastexperiments",
-      "subs": 23500,
-      "avatar": "https://yt3.ggpht.com/KGyo1Po0gakzWM0pz0cub9_t_PBzinLQpnA8QhFwXHYdwENdwydxlb6EDC9Wq9Pkty2vVMqERw=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@bitesterxbeastexperiments",
-      "portfolioViews": 30751313,
-      "portfolioVideos": 6
-    },
-    {
-      "id": "UCHUeagSDY0qgEA_7VjHRjJw",
-      "title": "BitePlaysMC",
-      "handle": "@biteplaysmc",
-      "subs": 605,
-      "avatar": "https://yt3.ggpht.com/JNimMDNlQtoawMWUPHGvQgTt0bngcG94iEdmoRzU2F8o3Lgsfn3odeS0y5CtMtbhzkcQtY1J=s800-c-k-c0x00ffffff-no-rj",
-      "url": "https://www.youtube.com/@biteplaysmc",
-      "portfolioViews": 18803,
-      "portfolioVideos": 5
     },
     {
       "id": "UC3DITuZv7alqenJqEz95rUw",
@@ -82,7 +52,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1292864,
+          "views": 1292885,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -212,7 +182,7 @@
           "title": "Making Spider Gameplay IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 10854262,
+          "views": 10854265,
           "published": "2025-12-11T12:34:07Z",
           "type": "short"
         },
@@ -318,6 +288,6 @@
     "_EU_RcTIOf0"
   ],
   "_cache": {
-    "embed_sig": "cd048c23da2a1d6619f6e4970e2da82fbc1ce8d7"
+    "embed_sig": "522f9836469dd14434441f5029155064f7d7a816"
   }
 }
