@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="disabled-adaptations" content="watch">
+<title>Portfolio · BiteSterxBeast</title>
+<meta name="description" content="Video editor for YouTube creators. Showcases, challenges, Shorts, Minecraft and more, ranked best to worst.">
+<meta name="theme-color" content="#ff8000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bitesterxbeast.com">
+<meta property="og:title" content="Bite · Video Editor Portfolio">
+<meta property="og:description" content="Showcases, challenges, Shorts, Minecraft and more. Need an editor? Let's work.">
+<meta property="og:url" content="https://bitesterxbeast.com/portfolio/">
+<meta property="og:image" content="https://bitesterxbeast.com/portfolio/embed.png">
+<meta property="og:image:width" content="1910">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Bite, video editor: previous clients and videos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bite · Video Editor Portfolio">
+<meta name="twitter:description" content="Showcases, challenges, Shorts, Minecraft and more. Need an editor? Let's work.">
+<meta name="twitter:image" content="https://bitesterxbeast.com/portfolio/embed.png">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --panel: rgba(18, 10, 8, 0.74);
+    --panel-border: rgba(255, 255, 255, 0.10);
+    --text: #ffffff;
+    --muted: #e8d9cf;
+    --yellow: #ffe600;
+    --red: #ff2a00;
+    --char-w: 230px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { -webkit-hyphens: manual; hyphens: manual; }
+  html { background: #ff4a00; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: 'Nunito', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.6;
+    background-image: url("/bolts.png"), linear-gradient(135deg, #ffff00 0%, #ff9a00 45%, #ff1a00 100%);
+    background-size: 64px 62px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    animation: drift 20s linear infinite;
+  }
+  @keyframes drift { to { background-position: 64px -62px, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 16px 40px; }
+
+  /* ---------- HERO ---------- */
+  .home {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 14px; border-radius: 999px; background: rgba(18, 10, 8, 0.8);
+    font-weight: 800; font-size: 0.9rem; border: 2px solid transparent; transition: border-color 0.15s;
+  }
+  .home:hover { border-color: var(--yellow); }
+  .hero { padding-right: calc(var(--char-w) + 24px); margin-top: 18px; }
+  h1 {
+    font-family: 'Lilita One', sans-serif; font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; letter-spacing: 1px; color: #fff;
+    -webkit-text-stroke: 6px #1a0d05; paint-order: stroke fill;
+    text-shadow: 0 6px 0 rgba(26, 13, 5, 0.35);
+  }
+  .tagline {
+    display: inline-block; margin-top: 14px; padding: 4px 14px;
+    background: rgba(18, 10, 8, 0.8); border-radius: 999px; font-weight: 800; letter-spacing: 0.5px;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .stat {
+    background: rgba(18, 10, 8, 0.8); border-radius: 14px; padding: 6px 16px 5px; line-height: 1.15;
+    border: 2px solid rgba(255, 230, 0, 0.35);
+  }
+  .stat b { display: block; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 1.6rem; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- PANELS ---------- */
+  .panel {
+    position: relative; background: var(--panel);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 2px solid var(--panel-border); border-radius: 20px;
+    padding: 28px; margin-top: 24px; transition: border-color 0.2s, box-shadow 0.2s;
+    scroll-margin-top: 76px;
+  }
+  .panel:hover { border-color: rgba(255, 230, 0, 0.55); box-shadow: 0 0 24px rgba(255, 230, 0, 0.18); }
+  h2 { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: 0.5px; line-height: 1.15; }
+
+  /* ---------- INTRO + CHARACTER ---------- */
+  .intro { margin-top: 28px; z-index: 2; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .intro p { flex: 1 1 320px; font-size: 1.15rem; font-weight: 800; }
+  .character {
+    position: absolute; right: 24px; bottom: 100%; width: var(--char-w);
+    aspect-ratio: 1 / 0.93; overflow: hidden; pointer-events: none;
+  }
+  .character img { display: block; width: 100%; filter: drop-shadow(0 0 2px #1a0d05); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px;
+    background: var(--yellow); color: #1a0d05; font-weight: 800; border-radius: 12px; border: 0; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(255, 230, 0, 0.6); }
+  .btn .ico { background: #1a0d05; width: 20px; height: 20px; }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.red:hover { box-shadow: 0 0 18px rgba(255, 42, 0, 0.7); }
+  .btn .arrow { transition: transform 0.15s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .ico {
+    width: 24px; height: 24px; background: #fff; flex-shrink: 0;
+    -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* ---------- CLIENTS ---------- */
+  .clients { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+  .client {
+    width: 100px; border-radius: 14px; overflow: hidden; text-align: center;
+    background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.15s, border-color 0.15s; position: relative;
+  }
+  .client:hover { transform: translateY(-4px); border-color: var(--yellow); }
+  .client img {
+    display: block; width: 64px; height: 64px; margin: 12px auto 8px; border-radius: 50%;
+    border: 3px solid #fff; background: #2a1c14; object-fit: cover;
+  }
+  .client .subs { display: block; background: var(--red); font-weight: 800; padding: 2px 0 3px; }
+  .client .tip {
+    position: absolute; left: 0; right: 0; top: 0; padding: 4px; font-size: 0.72rem; font-weight: 800; line-height: 1.2;
+    background: rgba(18, 10, 8, 0.92); opacity: 0; transition: opacity 0.15s;
+  }
+  .client:hover .tip, .client:focus-visible .tip { opacity: 1; }
+
+  /* ---------- SECTION NAV ---------- */
+  .nav {
+    position: sticky; top: 10px; z-index: 30; margin-top: 24px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 8px; border-radius: 999px; background: rgba(18, 10, 8, 0.85);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 2px solid var(--panel-border);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    flex-shrink: 0; padding: 4px 16px; border-radius: 999px; font-weight: 800; white-space: nowrap;
+    background: rgba(255, 255, 255, 0.08); transition: background 0.15s;
+  }
+  .nav a:hover { background: rgba(255, 255, 255, 0.16); }
+  .nav a.on { background: var(--yellow); color: #1a0d05; }
+  .nav a small { opacity: 0.65; margin-left: 4px; }
+
+  /* ---------- SECTIONS ---------- */
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .sec-head .count { color: var(--muted); font-size: 0.9rem; margin-left: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; letter-spacing: 0; }
+  .sorts { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+  .sort {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-weight: 800; font-size: 0.9rem; color: var(--text); white-space: nowrap;
+    background: none; border: 0; border-radius: 10px; padding: 6px 13px; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sort:hover { background: rgba(255, 255, 255, 0.1); }
+  .sort.on { background: var(--yellow); color: #1a0d05; }
+  .sort .flip {
+    display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.12); transition: transform 0.25s;
+  }
+  .sort.on .flip { background: rgba(26, 13, 5, 0.15); }
+  .sort.rev .flip { transform: rotate(180deg); }
+
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 18px; }
+  .vgrid.shorts { grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); }
+  .vcard { display: block; text-align: left; background: none; border: 0; color: inherit; cursor: pointer; padding: 0; transition: transform 0.15s; }
+  .vcard:hover { transform: translateY(-4px); }
+  .thumb {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+    background: #2a1c14; border: 2px solid rgba(255, 255, 255, 0.06); transition: border-color 0.15s;
+  }
+  .shorts .thumb { aspect-ratio: 9 / 16; }
+  .vcard:hover .thumb { border-color: var(--yellow); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank {
+    position: absolute; top: 8px; left: 8px; min-width: 34px; text-align: center;
+    padding: 0 8px; border-radius: 8px; font-family: 'Lilita One', sans-serif; font-size: 1.15rem; line-height: 1.5;
+    background: var(--yellow); color: #1a0d05; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  }
+  .rank.top { background: var(--red); color: #fff; }
+  .views {
+    position: absolute; bottom: 8px; right: 8px; padding: 1px 8px; border-radius: 6px;
+    font-size: 0.78rem; font-weight: 800; background: rgba(18, 10, 8, 0.85);
+  }
+  .play {
+    position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.15s;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .play::after {
+    content: ""; width: 56px; height: 56px; border-radius: 50%; background: var(--red);
+    -webkit-mask: radial-gradient(circle, #000 70%, transparent 71%); mask: radial-gradient(circle, #000 70%, transparent 71%);
+  }
+  .play::before {
+    content: ""; position: absolute; border-style: solid; border-width: 11px 0 11px 18px;
+    border-color: transparent transparent transparent #fff; margin-left: 5px; z-index: 1;
+  }
+  .vcard:hover .play, .vcard:focus-visible .play { opacity: 1; }
+  .vtitle {
+    font-weight: 800; margin-top: 8px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .vmeta { color: var(--muted); font-size: 0.85rem; }
+  .vgrid .vcard { animation: pop 0.3s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .vgrid .vcard { animation: none; } }
+  .empty { color: var(--muted); padding: 20px 0; text-align: center; }
+
+  /* ---------- PLAYER ---------- */
+  .player {
+    position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 16px;
+    background: rgba(10, 5, 3, 0.85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .player.open { display: grid; }
+  .pbox {
+    width: min(960px, 100%); background: rgba(18, 10, 8, 0.97); border: 2px solid var(--yellow);
+    border-radius: 18px; padding: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+  .pbox.short { width: min(380px, 100%); }
+  .pframe { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+  .pbox.short .pframe { aspect-ratio: 9 / 16; max-height: 72vh; margin: 0 auto; }
+  .pframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pbar { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .pbar .vtitle { margin: 0; flex: 1; }
+  .pbar .btn { padding: 7px 14px; font-size: 0.9rem; }
+  .pclose {
+    width: 38px; height: 38px; border-radius: 10px; border: 0; cursor: pointer; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.3rem; font-weight: 800; line-height: 1;
+  }
+  .pclose:hover { background: var(--red); }
+
+  /* ---------- CONTACT ---------- */
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  .contact .btn { overflow-wrap: anywhere; min-width: 0; white-space: normal; }
+  .note { margin-top: 12px; color: var(--muted); }
+
+  footer { text-align: center; margin-top: 32px; font-weight: 800; color: #1a0d05; opacity: 0.75; }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 680px) {
+    :root { --char-w: 130px; }
+    .wrap { padding-top: 24px; }
+    .top { text-align: center; }
+    .hero { padding-right: 0; text-align: center; }
+    .stats { justify-content: center; }
+    .stat { padding: 5px 12px 4px; }
+    .stat b { font-size: 1.3rem; }
+    .intro { margin-top: calc(var(--char-w) * 0.93 + 12px); }
+    .character { right: 16px; }
+    .panel { padding: 20px; }
+    h2 { font-size: 1.7rem; }
+    .sorts { width: 100%; }
+    .sort { flex: 1; justify-content: center; padding: 6px 8px; font-size: 0.85rem; }
+    .vgrid, .vgrid.shorts { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .vtitle { font-size: 0.88rem; }
+    .vmeta { font-size: 0.75rem; }
+    .rank { font-size: 0.95rem; min-width: 28px; padding: 0 6px; }
+    .views { font-size: 0.68rem; }
+    .clients { justify-content: center; gap: 8px; }
+    .client { width: 70px; }
+    .client img { width: 50px; height: 50px; }
+    .client .subs { font-size: 0.85rem; }
+    .intro .btn { width: 100%; justify-content: center; }
+  }
+
+  /* ---------- WIDE SCREENS ---------- */
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1240px; padding-left: 24px; padding-right: 24px; }
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+    .duo .panel { margin-top: 24px; }
+    .duo .intro { margin-top: 28px; }
+  }
+  @media (min-width: 1700px) {
+    .wrap { max-width: 1800px; padding-left: 4vw; padding-right: 4vw; }
+  }
+
+  /* ---------- APPLE WATCH (and other tiny screens) ---------- */
+  @media (max-width: 260px) {
+    html, body { overflow-x: hidden; }
+    body { animation: none; background: none; }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: url("/bolts.png"), linear-gradient(135deg, #ffff00 0%, #ff9a00 45%, #ff1a00 100%);
+      background-size: 48px 46px, 100% 100%; background-repeat: repeat, no-repeat;
+    }
+    :root { --char-w: 80px; }
+    .wrap { padding: 14px 8px 24px; }
+    h1 { font-size: 1.75rem; -webkit-text-stroke: 4px #1a0d05; }
+    .tagline { font-size: 0.8rem; padding: 2px 10px; }
+    .panel { padding: 12px; border-radius: 14px; margin-top: 14px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(18, 10, 8, 0.86); }
+    .intro { margin-top: calc(var(--char-w) * 0.93 + 10px); }
+    .intro p { font-size: 0.9rem; }
+    h2 { font-size: 1.3rem; }
+    .nav { position: static; border-radius: 14px; flex-wrap: wrap; }
+    .nav a { padding: 2px 10px; font-size: 0.8rem; }
+    .sort { font-size: 0.72rem; padding: 4px; }
+    .sort .flip { display: none; }
+    .vgrid, .vgrid.shorts { grid-template-columns: 1fr; }
+    .client { width: 72px; }
+    .client img { width: 46px; height: 46px; }
+    .btn { padding: 8px 10px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top"><a class="home" href="/">← bitesterxbeast.com</a></div>
+
+  <header class="hero">
+    <h1>Portfolio</h1>
+    <div class="tagline">Bite · Video Editor</div>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="sClients">–</b><span>Clients</span></div>
+      <div class="stat"><b id="sVideos">–</b><span>Videos</span></div>
+      <div class="stat"><b id="sViews">–</b><span>Views</span></div>
+    </div>
+  </header>
+
+  <div class="duo">
+    <section class="panel intro">
+      <div class="character" aria-hidden="true"><img src="/character.png" alt=""></div>
+      <p>I'm Bite, an editor who does a bit of everything. Pick a style below. Every section is ranked by me from best to worst, or sort it by most popular.</p>
+      <a class="btn red" href="#hire">Hire me <span class="arrow">→</span></a>
+    </section>
+
+    <section class="panel">
+      <h2>Some of my previous clients...</h2>
+      <div class="clients" id="clients"><div class="empty">Loading...</div></div>
+    </section>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Portfolio sections"></nav>
+
+  <div id="sections"><section class="panel"><div class="empty">Loading videos...</div></section></div>
+
+  <section class="panel" id="hire">
+    <h2>Want me to edit for you?</h2>
+    <div class="contact">
+      <a class="btn" href="mailto:bitesterxbeastbusiness@gmail.com">
+        <span class="ico" style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/gmail.svg)"></span>
+        <span>bitesterxbeastbusiness<wbr>@gmail.com</span>
+      </a>
+      <a class="btn" href="https://discord.gg/2dfN5brP34" target="_blank" rel="noopener">
+        <span class="ico" style="--icon:url(https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/discord.svg)"></span>
+        Message me on Discord
+      </a>
+    </div>
+    <p class="note">Send what you make, how long your videos are, and an example video you like. I'll get back to you.</p>
+  </section>
+
+  <footer>© 2026 BiteSterxBeast</footer>
+</div>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="pbox" id="pbox">
+    <div class="pframe" id="pframe"></div>
+    <div class="pbar">
+      <div class="vtitle" id="ptitle"></div>
+      <a class="btn" id="plink" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+      <button class="pclose" id="pclose" aria-label="Close">×</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Everything here comes from /portfolio.json, which GitHub rebuilds from portfolio.txt.
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // 453.52K / 35.22M (views) and 23.5K / 1.76M (subs), same as the preview image
+  const short = (n, subs) => {
+    if (n == null) return 'Hidden';
+    for (const [size, suf] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) {
+      if (n >= size) {
+        const v = n / size;
+        const dec = subs ? (v < 10 ? 2 : v < 100 ? 1 : 0) : 2;
+        return v.toFixed(dec).replace(/\.?0+$/, '') + suf;
+      }
+    }
+    return String(n);
+  };
+
+  const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+  const watchUrl = (v) => v.type === 'short' ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
+
+  const thumb = (v) => {
+    // Shorts get the tall thumbnail when YouTube has one
+    const first = v.type === 'short' ? 'oardefault' : 'maxresdefault';
+    return `<img src="https://i.ytimg.com/vi/${v.id}/${first}.jpg" alt="" loading="lazy"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'}">`;
+  };
+
+  // ---------- sorting: "best" (your ranking), flip it to worst-first, or "popular" (most views) ----------
+  const state = {}; // section slug -> { mode: 'best' | 'popular', reversed: bool }
+  let sections = [];
+
+  function sortedVideos(sec) {
+    const s = state[slug(sec.name)];
+    const list = [...sec.videos];
+    if (s.mode === 'popular') return list.sort((a, b) => b.views - a.views);
+    list.sort((a, b) => a.rank - b.rank);
+    return s.reversed ? list.reverse() : list;
+  }
+
+  function cardHtml(v, sec) {
+    const top = v.rank === 1;
+    return `
+      <button class="vcard" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
+        <div class="thumb">${thumb(v)}
+          <span class="rank${top ? ' top' : ''}" title="My rank in ${esc(sec.name)}">#${v.rank}</span>
+          <span class="views">${short(v.views)} views</span>
+          <span class="play"></span>
+        </div>
+        <div class="vtitle">${esc(v.title)}</div>
+        <div class="vmeta">${esc(v.channel)}</div>
+      </button>`;
+  }
+
+  function renderGrid(sec) {
+    const id = slug(sec.name);
+    const grid = document.getElementById('grid-' + id);
+    const s = state[id];
+    grid.innerHTML = sortedVideos(sec).map(v => cardHtml(v, sec)).join('') || '<div class="empty">No videos yet.</div>';
+    const best = document.querySelector(`[data-sort="best"][data-sec="${id}"]`);
+    const pop = document.querySelector(`[data-sort="popular"][data-sec="${id}"]`);
+    best.classList.toggle('on', s.mode === 'best');
+    best.classList.toggle('rev', s.mode === 'best' && s.reversed);
+    best.querySelector('.lbl').textContent = s.reversed ? 'Worst to Best' : 'Best to Worst';
+    best.setAttribute('aria-pressed', s.mode === 'best');
+    pop.classList.toggle('on', s.mode === 'popular');
+    pop.setAttribute('aria-pressed', s.mode === 'popular');
+  }
+
+  function renderSections() {
+    const wrap = document.getElementById('sections');
+    if (!sections.length) { wrap.innerHTML = '<section class="panel"><div class="empty">Videos coming soon.</div></section>'; return; }
+    wrap.innerHTML = sections.map(sec => {
+      const id = slug(sec.name);
+      state[id] = state[id] || { mode: 'best', reversed: false };
+      const isShorts = sec.videos.length && sec.videos.every(v => v.type === 'short');
+      return `
+        <section class="panel" id="${id}">
+          <div class="sec-head">
+            <h2>${esc(sec.name)}<span class="count">${sec.videos.length} video${sec.videos.length === 1 ? '' : 's'}</span></h2>
+            <div class="sorts" role="group" aria-label="Sort ${esc(sec.name)}">
+              <button class="sort" data-sort="best" data-sec="${id}" title="My ranking. Click again to flip it.">
+                <span class="lbl">Best to Worst</span><span class="flip" aria-hidden="true">⇅</span>
+              </button>
+              <button class="sort" data-sort="popular" data-sec="${id}" title="Most views first">🔥 Most Popular</button>
+            </div>
+          </div>
+          <div class="vgrid${isShorts ? ' shorts' : ''}" id="grid-${id}"></div>
+        </section>`;
+    }).join('');
+    sections.forEach(renderGrid);
+
+    document.getElementById('nav').innerHTML = sections.map(sec =>
+      `<a href="#${slug(sec.name)}" data-sec="${slug(sec.name)}">${esc(sec.name)}<small>${sec.videos.length}</small></a>`).join('');
+    watchNav();
+  }
+
+  document.addEventListener('click', (e) => {
+    const sortBtn = e.target.closest('.sort');
+    if (sortBtn) {
+      const id = sortBtn.dataset.sec;
+      const s = state[id];
+      if (sortBtn.dataset.sort === 'best') {
+        // first click switches to your ranking; clicking it again flips best/worst
+        if (s.mode === 'best') s.reversed = !s.reversed;
+        else s.mode = 'best';
+      } else {
+        s.mode = 'popular';
+      }
+      renderGrid(sections.find(x => slug(x.name) === id));
+      return;
+    }
+    const card = e.target.closest('.vcard');
+    if (card) openPlayer(card.dataset.id);
+  });
+
+  // highlights the section you're scrolled to in the sticky bar
+  let navObserver;
+  function watchNav() {
+    if (!('IntersectionObserver' in window)) return;
+    navObserver?.disconnect();
+    navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id));
+        const on = document.querySelector('#nav a.on');
+        if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(sec => navObserver.observe(document.getElementById(slug(sec.name))));
+  }
+
+  // ---------- player (plays right on the page, so clients don't have to leave) ----------
+  const player = document.getElementById('player');
+  function openPlayer(id) {
+    const v = sections.flatMap(s => s.videos).find(x => x.id === id);
+    if (!v) return;
+    document.getElementById('pbox').classList.toggle('short', v.type === 'short');
+    document.getElementById('pframe').innerHTML =
+      `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    document.getElementById('ptitle').textContent = v.title;
+    document.getElementById('plink').href = watchUrl(v);
+    player.classList.add('open');
+    document.getElementById('pclose').focus();
+  }
+  function closePlayer() {
+    player.classList.remove('open');
+    document.getElementById('pframe').innerHTML = '';
+  }
+  document.getElementById('pclose').addEventListener('click', closePlayer);
+  player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && player.classList.contains('open')) closePlayer(); });
+
+  // ---------- load ----------
+  fetch('/portfolio.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      const st = data.stats || {};
+      document.getElementById('sClients').textContent = st.clients ?? '–';
+      document.getElementById('sVideos').textContent = st.videos ?? '–';
+      document.getElementById('sViews').textContent = st.views != null ? short(st.views) : '–';
+
+      const clients = data.clients || [];
+      document.getElementById('clients').innerHTML = clients.length ? clients.map(c => `
+        <a class="client" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.title)}">
+          <span class="tip">${esc(c.title)}</span>
+          <img src="${esc(c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+          <span class="subs">${short(c.subs, true)}</span>
+        </a>`).join('') : '<div class="empty">Coming soon.</div>';
+
+      sections = (data.sections || []).filter(s => s.videos && s.videos.length);
+      renderSections();
+
+      // opening /portfolio/#minecraft jumps straight to that section once it's built
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    })
+    .catch(() => {
+      document.getElementById('sections').innerHTML = '<section class="panel"><div class="empty">Videos coming soon.</div></section>';
+      document.getElementById('clients').innerHTML = '<div class="empty">Coming soon.</div>';
+    });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eed3cae67b6547c88bd2f4c0ad0cde84"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
