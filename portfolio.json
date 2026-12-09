@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T20:16:28+00:00",
+  "updated": "2026-12-09T20:24:11+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -7,8 +7,8 @@
   },
   "stats": {
     "clients": 2,
-    "videos": 22,
-    "views": 35479967
+    "videos": 24,
+    "views": 35505548
   },
   "clients": [
     {
@@ -42,7 +42,7 @@
           "title": "Press Start: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1528069,
+          "views": 1528075,
           "published": "2025-06-17T13:01:14Z",
           "type": "long"
         },
@@ -52,7 +52,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1292940,
+          "views": 1292947,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -72,7 +72,7 @@
           "title": "Blast Processing: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 162507,
+          "views": 162515,
           "published": "2026-10-02T14:00:38Z",
           "type": "long"
         },
@@ -82,7 +82,7 @@
           "title": "Fingerdash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 311064,
+          "views": 311083,
           "published": "2026-09-04T14:00:27Z",
           "type": "long"
         }
@@ -182,7 +182,7 @@
           "title": "Making Spider Gameplay IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 10854262,
+          "views": 10854265,
           "published": "2025-12-11T12:34:07Z",
           "type": "short"
         },
@@ -192,8 +192,28 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 302904,
+          "views": 303153,
           "published": "2026-12-03T01:53:25Z",
+          "type": "short"
+        },
+        {
+          "id": "jplU7WYZtr4",
+          "rank": 6,
+          "title": "Can You Play Geometry Dash on a Wii? 🤔",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 21546,
+          "published": "2026-07-31T18:14:21Z",
+          "type": "short"
+        },
+        {
+          "id": "AQDa6hcI-Yg",
+          "rank": 7,
+          "title": "You Can Play Slither.io In Geometry Dash! 😱",
+          "channel": "BiteSterxBeast Experiments",
+          "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
+          "views": 3742,
+          "published": "2026-08-03T20:00:49Z",
           "type": "short"
         }
       ]
@@ -217,7 +237,7 @@
           "title": "Minecraft, But Mining Multiplies Drops",
           "channel": "BitePlaysMC",
           "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
-          "views": 2681,
+          "views": 2682,
           "published": "2026-11-04T19:01:12Z",
           "type": "long"
         },
@@ -288,6 +308,6 @@
     "i6ffFnVcrWw"
   ],
   "_cache": {
-    "embed_sig": "375ef4ab2d70ec855960cbd13ac5e3f97652df9d"
+    "embed_sig": "ea40f63b899f18697a8290cb99739a44867a6fb7"
   }
 }
