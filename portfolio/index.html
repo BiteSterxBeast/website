@@ -393,7 +393,8 @@
       if (n >= size) {
         const v = n / size;
         const dec = subs ? (v < 10 ? 2 : v < 100 ? 1 : 0) : 2;
-        return v.toFixed(dec).replace(/\.?0+$/, '') + suf;
+        const txt = v.toFixed(dec);
+        return (txt.includes('.') ? txt.replace(/\.?0+$/, '') : txt) + suf;
       }
     }
     return String(n);
