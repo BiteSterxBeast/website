@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T19:58:51+00:00",
+  "updated": "2026-12-09T20:00:23+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,7 +8,7 @@
   "stats": {
     "clients": 5,
     "videos": 22,
-    "views": 35477912
+    "views": 35478365
   },
   "clients": [
     {
@@ -38,7 +38,7 @@
       "subs": 23500,
       "avatar": "https://yt3.ggpht.com/KGyo1Po0gakzWM0pz0cub9_t_PBzinLQpnA8QhFwXHYdwENdwydxlb6EDC9Wq9Pkty2vVMqERw=s800-c-k-c0x00ffffff-no-rj",
       "url": "https://www.youtube.com/@bitesterxbeastexperiments",
-      "portfolioViews": 30750860,
+      "portfolioViews": 30751313,
       "portfolioVideos": 6
     },
     {
@@ -222,7 +222,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 301050,
+          "views": 301503,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         }
