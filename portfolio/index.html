@@ -129,7 +129,7 @@
   /* ---------- CLIENTS ---------- */
   .clients { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
   .client {
-    width: 100px; border-radius: 14px; overflow: hidden; text-align: center;
+    display: block; width: 100px; border-radius: 14px; overflow: hidden; text-align: center;
     background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.14);
     transition: transform 0.15s, border-color 0.15s; position: relative;
   }
@@ -144,6 +144,49 @@
     background: rgba(18, 10, 8, 0.92); opacity: 0; transition: opacity 0.15s;
   }
   .client:hover .tip, .client:focus-visible .tip { opacity: 1; }
+
+  /* ---------- CLIENT REVIEWS (speech bubble over a client's picture) ---------- */
+  .clients-panel { z-index: 5; }
+  .cwrap { position: relative; }
+  .cwrap.has-review .client { border-color: rgba(255, 230, 0, 0.6); }
+  .rbadge {
+    position: absolute; top: -8px; right: -8px; z-index: 2; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 0.8rem; line-height: 1;
+    background: var(--yellow); color: #1a0d05; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); pointer-events: none;
+  }
+  .bubble {
+    position: absolute; left: 50%; bottom: 100%; z-index: 20; width: min(300px, 86vw);
+    padding-bottom: 14px; /* invisible bridge so the mouse can reach the eye button */
+    transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px);
+    opacity: 0; visibility: hidden; transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  }
+  .cwrap:hover .bubble, .cwrap:focus-within .bubble, .cwrap.open .bubble {
+    opacity: 1; visibility: visible; transform: translateX(calc(-50% + var(--shift, 0px))) translateY(0);
+  }
+  .bubble-in {
+    position: relative; background: #1a0f0b; border: 2px solid var(--yellow); border-radius: 16px;
+    padding: 14px 44px 12px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    text-align: left; line-height: 1.45; font-size: 0.92rem;
+  }
+  .bubble-in::after { /* the little tail pointing at the picture */
+    content: ""; position: absolute; left: calc(50% - var(--shift, 0px)); bottom: -11px; width: 18px; height: 18px;
+    background: #1a0f0b; border-right: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .bubble q { display: block; font-weight: 700; quotes: "\201C" "\201D"; }
+  .bubble .who { display: block; margin-top: 8px; font-weight: 800; color: var(--yellow); font-size: 0.85rem; }
+  .bubble .who span { color: var(--muted); font-weight: 600; }
+  .eye {
+    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; border: 0; cursor: pointer;
+    display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); transition: background 0.15s, transform 0.15s;
+  }
+  .eye:hover, .eye:focus-visible { background: var(--yellow); transform: scale(1.08); }
+  .eye svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .eye:hover svg, .eye:focus-visible svg { stroke: #1a0d05; }
+
+  /* screenshot viewer */
+  .proofbox { width: min(760px, 100%); }
+  .proofbox img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: #000; }
 
   /* ---------- SECTION NAV ---------- */
   .nav {
@@ -342,7 +385,7 @@
       <a class="btn red" href="#hire">Hire me <span class="arrow">→</span></a>
     </section>
 
-    <section class="panel">
+    <section class="panel clients-panel">
       <h2>Some of my previous clients...</h2>
       <div class="clients" id="clients"><div class="empty">Loading...</div></div>
     </section>
@@ -368,6 +411,16 @@
   </section>
 
   <footer>© 2026 BiteSterxBeast</footer>
+</div>
+
+<div class="player" id="proof" role="dialog" aria-modal="true" aria-label="Review screenshot">
+  <div class="pbox proofbox">
+    <img id="proofimg" alt="">
+    <div class="pbar">
+      <div class="vtitle" id="prooftitle"></div>
+      <button class="pclose" id="proofclose" aria-label="Close">×</button>
+    </div>
+  </div>
 </div>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player">
@@ -538,6 +591,79 @@
   player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && player.classList.contains('open')) closePlayer(); });
 
+  // ---------- client reviews ----------
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  let clientList = [];
+
+  function clientHtml(c, i) {
+    const r = c.review;
+    const tile = `
+      <a class="client" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.title)}">
+        <span class="tip">${esc(c.title)}</span>
+        <img src="${esc(c.avatar.replace(/=s\d+-/, '=s176-'))}" alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer">
+        <span class="subs">${short(c.subs, true)}</span>
+      </a>`;
+    if (!r) return `<div class="cwrap">${tile}</div>`;
+    return `
+      <div class="cwrap has-review" data-i="${i}">
+        <span class="rbadge" aria-hidden="true">💬</span>
+        ${tile}
+        <div class="bubble" role="tooltip">
+          <div class="bubble-in">
+            <q>${esc(r.text)}</q>
+            <span class="who">${esc(r.from)} <span>· ${esc(c.title)}</span></span>
+            ${r.proof ? `<button class="eye" data-i="${i}" aria-label="See the screenshot of this message" title="See proof">${EYE}</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // keeps a bubble from hanging off the edge of the screen
+  function fitBubble(wrap) {
+    const b = wrap.querySelector('.bubble');
+    if (!b) return;
+    b.style.setProperty('--shift', '0px');
+    const r = b.getBoundingClientRect();
+    const pad = 10;
+    let shift = 0;
+    if (r.left < pad) shift = pad - r.left;
+    else if (r.right > innerWidth - pad) shift = innerWidth - pad - r.right;
+    b.style.setProperty('--shift', shift + 'px');
+  }
+
+  const clientsEl = document.getElementById('clients');
+  clientsEl.addEventListener('mouseover', (e) => { const w = e.target.closest('.cwrap.has-review'); if (w) fitBubble(w); });
+  clientsEl.addEventListener('focusin', (e) => { const w = e.target.closest('.cwrap.has-review'); if (w) fitBubble(w); });
+
+  // phones have no hover: first tap on the picture opens the bubble, a second tap visits the channel
+  const noHover = matchMedia('(hover: none)');
+  document.addEventListener('click', (e) => {
+    const eye = e.target.closest('.eye');
+    if (eye) { e.preventDefault(); openProof(clientList[+eye.dataset.i]); return; }
+    const tile = e.target.closest('.cwrap.has-review .client');
+    const wrap = tile && tile.closest('.cwrap');
+    document.querySelectorAll('.cwrap.open').forEach(w => { if (w !== wrap && !w.contains(e.target)) w.classList.remove('open'); });
+    if (wrap && noHover.matches && !wrap.classList.contains('open')) {
+      e.preventDefault();
+      wrap.classList.add('open');
+      fitBubble(wrap);
+    }
+  });
+
+  const proof = document.getElementById('proof');
+  function openProof(c) {
+    if (!c || !c.review) return;
+    document.getElementById('proofimg').src = c.review.proof;
+    document.getElementById('proofimg').alt = `Screenshot of ${c.review.from}'s message`;
+    document.getElementById('prooftitle').textContent = `Message from ${c.review.from} (${c.title})`;
+    proof.classList.add('open');
+    document.getElementById('proofclose').focus();
+  }
+  function closeProof() { proof.classList.remove('open'); }
+  document.getElementById('proofclose').addEventListener('click', closeProof);
+  proof.addEventListener('click', (e) => { if (e.target === proof) closeProof(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && proof.classList.contains('open')) closeProof(); });
+
   // ---------- load ----------
   fetch('/portfolio.json?t=' + Date.now())
     .then(r => r.json())
@@ -547,13 +673,9 @@
       document.getElementById('sVideos').textContent = st.videos ?? '–';
       document.getElementById('sViews').textContent = st.views != null ? short(st.views) : '–';
 
-      const clients = data.clients || [];
-      document.getElementById('clients').innerHTML = clients.length ? clients.map(c => `
-        <a class="client" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.title)}">
-          <span class="tip">${esc(c.title)}</span>
-          <img src="${esc(c.avatar.replace(/=s\d+-/, '=s176-'))}" alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer">
-          <span class="subs">${short(c.subs, true)}</span>
-        </a>`).join('') : '<div class="empty">Coming soon.</div>';
+      clientList = data.clients || [];
+      document.getElementById('clients').innerHTML = clientList.length
+        ? clientList.map(clientHtml).join('') : '<div class="empty">Coming soon.</div>';
 
       sections = (data.sections || []).filter(s => s.videos && s.videos.length);
       renderSections();
