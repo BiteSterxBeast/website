@@ -252,7 +252,7 @@ const LINK={"linkOn": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZCAY
 for(const k in LINK)root.style.setProperty('--'+k,`url(${LINK[k]})`);
 
 const $=id=>document.getElementById(id);
-const fmt=n=>n==null||isNaN(n)?'-':Number(n).toLocaleString('en-US');
+const NF=new Intl.NumberFormat('en-US');const fmt=n=>n==null||isNaN(n)?'-':NF.format(n);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TINT={cyan:'rgb(95,240,255)',green:'rgb(90,255,70)',red:'rgb(255,90,90)',dim:'rgb(255,225,190)'};
 
@@ -334,10 +334,16 @@ function rowFor(key,order){
   btn.setAttribute('aria-label','Show follower graph');btn.innerHTML='<i></i>';
   btn.addEventListener('click',()=>toggleGraph(p));
   el.append(btn);p.btn=btn;p.range='24h';p.linked=true;
+  el._p=p;io.observe(el);
   list.insertBefore(el,empty);P.set(key,p);return p;
 }
 
-function paintRow(p){
+// Drawing 700+ rows of bitmap text and tinted icons at once froze the page for seconds
+// ("page unresponsive"), so rows are only drawn when they're on or near the screen.
+const io=new IntersectionObserver(es=>{for(const e of es){const p=e.target._p;p.near=e.isIntersecting;if(p.near&&p.dirty)paintNow(p)}},{root:list,rootMargin:'1500px 0px'});
+function paintRow(p){p.dirty=true;if(p.near)paintNow(p)}
+function paintNow(p){
+  p.dirty=false;if(p.icon)setIconNow(p,p.icon);
   p.a.href='https://gdbrowser.com/u/'+encodeURIComponent(p.name);
   drawText(p.cName,'gold',p.name,H.name);
   drawText(p.cRank,'gold',p.f==null?'-':p.rank,H.rank);
@@ -371,8 +377,8 @@ function cubeCanvas(id,c1,c2,cg){
   if(img.complete&&img.naturalWidth)paint();else img.addEventListener('load',paint,{once:true});
   return cv;
 }
-function setIcon(p,ic){
-  if(!ic)return;
+function setIcon(p,ic){if(ic)p.icon=ic}
+function setIconNow(p,ic){
   const key=JSON.stringify(ic);if(p.iconKey===key)return;p.iconKey=key;
   const cv=cubeCanvas(ic.cube,rgb(ic.col1)||'rgb(125,255,0)',rgb(ic.col2)||'rgb(0,255,255)',ic.glow?rgb(ic.colG||ic.col2):null);
   if(cv){cv.className='cube';p.av.replaceChildren(cv);return}
@@ -543,7 +549,7 @@ async function load(){
 
 function render(){
   const all=[...P.values()];
-  const before=new Map(all.map(p=>[p,p.el.getBoundingClientRect().top]));
+  const before=revealed&&!reduce?new Map(all.map(p=>[p,p.el.getBoundingClientRect().top])):null;
   const ranked=all.filter(p=>p.f!=null).sort((a,b)=>b.f-a.f);ranked.forEach((p,i)=>p.rank=i+1);
   const order=all.sort((a,b)=>(b.f??-1)-(a.f??-1)||a.order-b.order);
   let shown=0;
@@ -655,6 +661,7 @@ function renderGrow(){
     drawText(g.nm,'gold',p.name,hName);const nw=parseFloat(g.nm.style.width),nameMax=g.nm.parentElement.clientWidth-2;
     if(nw>nameMax)drawText(g.nm,'gold',p.name,Math.max(12,Math.floor(hName*nameMax/nw)));
     drawText(g.gn,'big','+'+fmt(p.day),hNum,TINT.green);
+    if(p.icon&&!p.iconKey)setIconNow(p,p.icon);   // row may not be drawn yet
     const src=p.av.firstElementChild;
     if(g.iconKey!==p.iconKey+'|'+cube){g.iconKey=p.iconKey+'|'+cube;
       if(src&&src.tagName==='CANVAS'){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.style.width=c.style.height=cube+'px';g.cb.replaceChildren(c);
