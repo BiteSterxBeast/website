@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:23:54+00:00",
+  "updated": "2026-12-17T22:13:37+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,7 +8,7 @@
   "stats": {
     "clients": 2,
     "videos": 24,
-    "views": 35691458
+    "views": 35698376
   },
   "clients": [
     {
@@ -28,7 +28,7 @@
       "subs": 239,
       "avatar": "https://yt3.ggpht.com/2-SlQmw7DILa5Ds9ce8xYIuO9e-1QANeb6f2_oSZS6-__0DgKDAZPQIIhT-LmJkjfTyeag9xaA=s800-c-k-c0x00ffffff-no-rj",
       "url": "https://www.youtube.com/@pixelroyale3d",
-      "portfolioViews": 2253,
+      "portfolioViews": 2255,
       "portfolioVideos": 2,
       "review": {
         "from": "Squidy",
@@ -47,7 +47,7 @@
           "title": "Press Start: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1545320,
+          "views": 1546171,
           "published": "2025-06-17T13:01:14Z",
           "type": "long"
         },
@@ -57,7 +57,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1319476,
+          "views": 1321349,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -67,7 +67,7 @@
           "title": "Nock Em: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 980829,
+          "views": 981229,
           "published": "2025-06-26T14:00:26Z",
           "type": "long"
         },
@@ -77,7 +77,7 @@
           "title": "Blast Processing: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 174601,
+          "views": 175650,
           "published": "2026-10-02T14:00:38Z",
           "type": "long"
         },
@@ -87,7 +87,7 @@
           "title": "Fingerdash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 337138,
+          "views": 338676,
           "published": "2026-09-04T14:00:27Z",
           "type": "long"
         }
@@ -102,7 +102,7 @@
           "title": "I Made My Icon 10x Bigger...",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 5374,
+          "views": 5376,
           "published": "2025-12-30T17:00:06Z",
           "type": "long"
         },
@@ -177,7 +177,7 @@
           "title": "Making Triple Spikes IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 19528253,
+          "views": 19528272,
           "published": "2025-12-07T21:30:36Z",
           "type": "short"
         },
@@ -187,7 +187,7 @@
           "title": "Making Spider Gameplay IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 10854552,
+          "views": 10854555,
           "published": "2025-12-11T12:34:07Z",
           "type": "short"
         },
@@ -197,7 +197,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 397824,
+          "views": 399005,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         },
@@ -297,7 +297,7 @@
           "title": "How to Link your Pixel Royale 3D Account with any Provider | Official Tutorial",
           "channel": "Pixel Royale 3D",
           "channelId": "UC3DITuZv7alqenJqEz95rUw",
-          "views": 559,
+          "views": 561,
           "published": "2026-10-09T07:50:12Z",
           "type": "long"
         }
@@ -313,6 +313,6 @@
     "i6ffFnVcrWw"
   ],
   "_cache": {
-    "embed_sig": "2b26a8d007e0e541475b2025c0e22e16ce985713"
+    "embed_sig": "480996b265177eb5a2b17ac9dbec6f6d8ebba6f1"
   }
 }
