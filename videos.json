@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:00:56+00:00",
+  "updated": "2026-12-21T10:30:55+00:00",
   "channels": {
     "Main": {
       "handle": "BiteSterxBeast",
@@ -46,7 +46,7 @@
       "channel": "Main",
       "published": "2026-12-19T20:31:21Z",
       "type": "short",
-      "views": 50739
+      "views": 50864
     },
     {
       "id": "z53u8cH1PFM",
@@ -54,7 +54,7 @@
       "channel": "Main",
       "published": "2026-12-19T08:00:56Z",
       "type": "short",
-      "views": 39466
+      "views": 39487
     },
     {
       "id": "-7Q5RXTnpik",
@@ -62,7 +62,7 @@
       "channel": "Extras",
       "published": "2026-12-18T12:55:27Z",
       "type": "short",
-      "views": 1929
+      "views": 1932
     },
     {
       "id": "WKk2gkMPqzA",
@@ -86,7 +86,7 @@
       "channel": "Main",
       "published": "2026-12-14T08:01:26Z",
       "type": "short",
-      "views": 34359
+      "views": 34366
     },
     {
       "id": "CWXTSN4Zt0Y",
@@ -94,7 +94,7 @@
       "channel": "Main",
       "published": "2026-12-13T20:26:59Z",
       "type": "short",
-      "views": 87593
+      "views": 87697
     },
     {
       "id": "e1rnp950ub0",
@@ -102,7 +102,7 @@
       "channel": "Main",
       "published": "2026-12-11T15:00:27Z",
       "type": "long",
-      "views": 28712
+      "views": 28739
     },
     {
       "id": "3j-egAZ4EF0",
@@ -110,7 +110,7 @@
       "channel": "Main",
       "published": "2026-12-09T15:00:20Z",
       "type": "long",
-      "views": 14733
+      "views": 14741
     },
     {
       "id": "53XKdAxomuI",
@@ -126,7 +126,7 @@
       "channel": "Main",
       "published": "2026-12-07T15:00:15Z",
       "type": "long",
-      "views": 31776
+      "views": 31774
     },
     {
       "id": "wACgbrpdwi0",
@@ -134,7 +134,7 @@
       "channel": "Main",
       "published": "2026-12-07T10:04:02Z",
       "type": "long",
-      "views": 70676
+      "views": 70703
     },
     {
       "id": "X2cxazXAQxQ",
@@ -142,7 +142,7 @@
       "channel": "Experiments",
       "published": "2026-12-05T22:01:20Z",
       "type": "short",
-      "views": 40682
+      "views": 40684
     },
     {
       "id": "sP56qkyq3kg",
@@ -150,7 +150,7 @@
       "channel": "Experiments",
       "published": "2026-12-04T15:00:22Z",
       "type": "long",
-      "views": 1572
+      "views": 1563
     },
     {
       "id": "1vylqCGvlg4",
@@ -166,7 +166,7 @@
       "channel": "Main",
       "published": "2026-12-03T08:01:09Z",
       "type": "short",
-      "views": 39141
+      "views": 39140
     },
     {
       "id": "Vu5w9Gc3cKY",
@@ -174,7 +174,7 @@
       "channel": "Experiments",
       "published": "2026-12-03T01:53:25Z",
       "type": "short",
-      "views": 408799
+      "views": 409005
     },
     {
       "id": "1hU4mvwk5cs",
@@ -182,7 +182,7 @@
       "channel": "Main",
       "published": "2026-12-01T20:01:50Z",
       "type": "short",
-      "views": 103496
+      "views": 103494
     },
     {
       "id": "ahmdkm9VxsY",
@@ -198,7 +198,7 @@
       "channel": "Main",
       "published": "2026-11-30T08:18:49Z",
       "type": "short",
-      "views": 16038
+      "views": 16037
     },
     {
       "id": "dE7yNrsKtKc",
@@ -214,7 +214,7 @@
       "channel": "Main",
       "published": "2026-11-28T21:27:38Z",
       "type": "short",
-      "views": 251854
+      "views": 251855
     },
     {
       "id": "06cnlHGUKLw",
@@ -238,7 +238,7 @@
       "channel": "Main",
       "published": "2026-11-26T20:45:11Z",
       "type": "short",
-      "views": 275628
+      "views": 275626
     },
     {
       "id": "syVxsZmveMI",
@@ -246,7 +246,7 @@
       "channel": "Main",
       "published": "2026-11-25T20:51:48Z",
       "type": "short",
-      "views": 2185213
+      "views": 2185598
     },
     {
       "id": "X0kGmTSVO3E",
@@ -270,7 +270,7 @@
       "channel": "Main",
       "published": "2026-11-23T20:03:06Z",
       "type": "short",
-      "views": 59374
+      "views": 59375
     },
     {
       "id": "5yMiwhWdd_I",
@@ -286,7 +286,7 @@
       "channel": "Main",
       "published": "2026-11-22T20:01:37Z",
       "type": "short",
-      "views": 66325
+      "views": 66322
     },
     {
       "id": "mkZenjGHiq8",
@@ -318,7 +318,7 @@
       "channel": "Main",
       "published": "2026-11-16T08:00:57Z",
       "type": "short",
-      "views": 30816
+      "views": 30817
     },
     {
       "id": "BJFM4eyg6wY",
@@ -358,7 +358,7 @@
       "channel": "Main",
       "published": "2026-11-12T21:16:33Z",
       "type": "short",
-      "views": 42827
+      "views": 42826
     },
     {
       "id": "Mj3w--uwKNs",
@@ -406,7 +406,7 @@
       "channel": "Main",
       "published": "2026-11-06T15:00:11Z",
       "type": "long",
-      "views": 48997
+      "views": 49027
     },
     {
       "id": "nkUm5GOs_EY",
@@ -966,7 +966,7 @@
       "channel": "Experiments",
       "published": "2026-06-26T14:48:01Z",
       "type": "long",
-      "views": 7512
+      "views": 7513
     },
     {
       "id": "pBH4plAoebQ",
@@ -1134,7 +1134,7 @@
       "channel": "Experiments",
       "published": "2026-04-24T14:00:06Z",
       "type": "long",
-      "views": 4160
+      "views": 4162
     },
     {
       "id": "w42ptz9ZMIM",
@@ -5598,7 +5598,7 @@
       "channel": "JoshSham",
       "published": "2024-01-12T16:25:38Z",
       "type": "short",
-      "views": 69714
+      "views": 69712
     },
     {
       "id": "SxkMtbFAfRc",
