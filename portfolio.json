@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T22:38:49+00:00",
+  "updated": "2026-12-29T07:21:31+00:00",
   "profile": {
     "name": "Bite",
     "role": "Video Editor",
@@ -8,7 +8,7 @@
   "stats": {
     "clients": 2,
     "videos": 24,
-    "views": 35885149
+    "views": 35890143
   },
   "clients": [
     {
@@ -25,10 +25,10 @@
       "id": "UC3DITuZv7alqenJqEz95rUw",
       "title": "Pixel Royale 3D",
       "handle": "@pixelroyale3d",
-      "subs": 248,
+      "subs": 250,
       "avatar": "https://yt3.ggpht.com/2-SlQmw7DILa5Ds9ce8xYIuO9e-1QANeb6f2_oSZS6-__0DgKDAZPQIIhT-LmJkjfTyeag9xaA=s800-c-k-c0x00ffffff-no-rj",
       "url": "https://www.youtube.com/@pixelroyale3d",
-      "portfolioViews": 2322,
+      "portfolioViews": 2324,
       "portfolioVideos": 2,
       "review": {
         "from": "Squidy",
@@ -47,7 +47,7 @@
           "title": "Press Start: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1566828,
+          "views": 1567303,
           "published": "2025-06-17T13:01:14Z",
           "type": "long"
         },
@@ -57,7 +57,7 @@
           "title": "Dash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 1395357,
+          "views": 1397072,
           "published": "2026-01-30T15:01:06Z",
           "type": "long"
         },
@@ -67,7 +67,7 @@
           "title": "Nock Em: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 990329,
+          "views": 990646,
           "published": "2025-06-26T14:00:26Z",
           "type": "long"
         },
@@ -77,7 +77,7 @@
           "title": "Blast Processing: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 189897,
+          "views": 190342,
           "published": "2026-10-02T14:00:38Z",
           "type": "long"
         },
@@ -87,7 +87,7 @@
           "title": "Fingerdash: Normal vs Full Version",
           "channel": "BiteSterxBeast",
           "channelId": "UC3kTNhPTzAgL1okqfsyEMhg",
-          "views": 383616,
+          "views": 385003,
           "published": "2026-09-04T14:00:27Z",
           "type": "long"
         }
@@ -102,7 +102,7 @@
           "title": "I Made My Icon 10x Bigger...",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 5535,
+          "views": 5546,
           "published": "2025-12-30T17:00:06Z",
           "type": "long"
         },
@@ -177,7 +177,7 @@
           "title": "Making Triple Spikes IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 19528592,
+          "views": 19528634,
           "published": "2025-12-07T21:30:36Z",
           "type": "short"
         },
@@ -197,7 +197,7 @@
           "title": "Making Retray IMPOSSIBLE",
           "channel": "BiteSterxBeast Experiments",
           "channelId": "UCjzP7FU6g3WXMRgWJPWp7aA",
-          "views": 421914,
+          "views": 422511,
           "published": "2026-12-03T01:53:25Z",
           "type": "short"
         },
@@ -232,7 +232,7 @@
           "title": "Minecraft, But Flowers Are OP",
           "channel": "BitePlaysMC",
           "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
-          "views": 5008,
+          "views": 5010,
           "published": "2025-08-15T22:20:00Z",
           "type": "long"
         },
@@ -252,7 +252,7 @@
           "title": "We Crafted Swords With EVERYTHING In Minecraft!",
           "channel": "BitePlaysMC",
           "channelId": "UCHUeagSDY0qgEA_7VjHRjJw",
-          "views": 6551,
+          "views": 6552,
           "published": "2025-09-03T10:46:46Z",
           "type": "long"
         },
@@ -287,7 +287,7 @@
           "title": "Pixel Royale 3D: Reforged | Official Trailer",
           "channel": "Pixel Royale 3D",
           "channelId": "UC3DITuZv7alqenJqEz95rUw",
-          "views": 1716,
+          "views": 1717,
           "published": "2026-08-21T20:00:05Z",
           "type": "long"
         },
@@ -297,7 +297,7 @@
           "title": "How to Link your Pixel Royale 3D Account with any Provider | Official Tutorial",
           "channel": "Pixel Royale 3D",
           "channelId": "UC3DITuZv7alqenJqEz95rUw",
-          "views": 606,
+          "views": 607,
           "published": "2026-10-09T07:50:12Z",
           "type": "long"
         }
@@ -313,6 +313,6 @@
     "i6ffFnVcrWw"
   ],
   "_cache": {
-    "embed_sig": "38167c410b2d89d1e81dc13bceedeae625780afc"
+    "embed_sig": "563743476eac3c2acaf9de166a9e8d17edecd83c"
   }
 }
